@@ -26,6 +26,29 @@
     </script>
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1701449081574909&ev=PageView&noscript=1" alt="" /></noscript>
     <!-- End Meta Pixel Code -->
+    <!-- Eventos da página — Venda Ativa (funil do Resumo) -->
+    <script>
+    (function () {
+      var ENDPOINT = 'https://venda-ativa-standalone.vercel.app/api/events/collect';
+      function track(event) {
+        try {
+          var payload = JSON.stringify({ event: event, url: location.href });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: 'text/plain' }));
+          } else if (window.fetch) {
+            fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true });
+          }
+        } catch (e) {}
+      }
+      track('PageView');
+      track('ViewContent');
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) {
+          a.addEventListener('click', function () { track('InitiateCheckout'); });
+        });
+      });
+    })();
+    </script>
     <!-- Script de passagem de UTMs — Venda Ativa -->
     <script>
     document.addEventListener('DOMContentLoaded', function () {
