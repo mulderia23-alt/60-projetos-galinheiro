@@ -26,6 +26,25 @@
     </script>
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1701449081574909&ev=PageView&noscript=1" alt="" /></noscript>
     <!-- End Meta Pixel Code -->
+    <!-- Script de passagem de UTMs — Venda Ativa -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(location.search);
+      var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'];
+      var saved = {};
+      keys.forEach(function (k) { var v = params.get(k); if (v) saved[k] = v; });
+      if (Object.keys(saved).length) {
+        try { sessionStorage.setItem('va_utms', JSON.stringify(saved)); } catch (e) {}
+      } else {
+        try { saved = JSON.parse(sessionStorage.getItem('va_utms') || '{}'); } catch (e) { saved = {}; }
+      }
+      document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) {
+        var u = new URL(a.href);
+        Object.keys(saved).forEach(function (k) { u.searchParams.set(k, saved[k]); });
+        a.href = u.toString();
+      });
+    });
+    </script>
     <style>
       :root {
         color-scheme: dark;
