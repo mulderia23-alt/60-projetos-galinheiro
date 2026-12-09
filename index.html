@@ -547,9 +547,28 @@
       .proj-media.sheet-only { grid-template-columns: 1fr; }
       .proj-media.sheet-only img { aspect-ratio: auto; object-fit: contain; background: #fffdf4; }
 
-      /* ---------- V2: amostra com zoom ---------- */
-      .sample-frame { position: relative; max-width: 40rem; margin: 0 auto; cursor: zoom-in; }
-      .sample-frame img { width: 100%; height: auto; border-radius: 0.7rem; border: 1px solid #ddd2ae; box-shadow: 0 16px 34px rgba(60, 48, 14, 0.18); background: #fffdf4; }
+      /* ---------- V2.3: 4 amostras lado a lado + montagem ilustrada ---------- */
+      .sample-row { display: grid; gap: 1.2rem; max-width: 72rem; margin: 0 auto; }
+      @media (min-width: 48rem) { .sample-row { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 64rem) { .sample-row { grid-template-columns: repeat(4, 1fr); } }
+      .sample-card { margin: 0; cursor: zoom-in; }
+      .sample-card .sheet-wrap { position: relative; }
+      .sample-card img { width: 100%; height: auto; border-radius: 0.7rem; border: 1px solid #ddd2ae; box-shadow: 0 16px 34px rgba(60, 48, 14, 0.18); background: #fffdf4; }
+      .sample-card figcaption { padding: 0.7rem 0.2rem 0; text-align: center; }
+      .sample-card figcaption strong { display: block; font-size: 0.95rem; color: var(--ink-dark); }
+      .sample-card figcaption span { display: block; font-size: 0.85rem; color: var(--muted-dark); margin-top: 0.2rem; line-height: 1.45; }
+      .montagem-title { text-align: center; font-size: 1.35rem; font-weight: 900; color: var(--ink-dark); margin: 2.6rem 0 0.4rem; }
+      .montagem-lead { text-align: center; color: var(--muted-dark); font-size: 0.98rem; max-width: 40rem; margin: 0 auto 1.3rem; }
+      .montagem-frame { margin: 0 auto; max-width: 72rem; }
+      .montagem-frame img { width: 100%; height: auto; border-radius: 0.7rem; border: 1px solid #ddd2ae; box-shadow: 0 16px 34px rgba(60, 48, 14, 0.18); background: #fffdf4; display: block; }
+      @media (max-width: 47.99rem) {
+        .montagem-frame { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .montagem-frame img { width: 56rem; max-width: none; }
+      }
+      .montagem-steps { list-style: none; margin: 1.2rem auto 0; padding: 0; max-width: 72rem; display: grid; gap: 0.8rem; }
+      @media (min-width: 48rem) { .montagem-steps { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
+      .montagem-steps li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.98rem; color: var(--ink-dark); background: #fffef9; border: 1px solid #e8ddba; border-radius: 0.9rem; padding: 0.9rem 1rem; }
+      .montagem-steps b { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--amber); color: var(--amber-ink); display: inline-grid; place-items: center; font-size: 0.85rem; transform: translateY(0.1rem); }
       .pin {
         position: absolute; width: 1.9rem; height: 1.9rem; margin: -0.95rem 0 0 -0.95rem;
         border-radius: 50%; background: var(--amber); color: var(--amber-ink);
@@ -574,16 +593,7 @@
       }
       .lightbox .lb-cap { position: fixed; bottom: 0.9rem; left: 50%; transform: translateX(-50%); color: var(--ink); font-size: 0.85rem; font-weight: 700; background: rgba(0,0,0,0.6); padding: 0.4rem 0.9rem; border-radius: 999px; white-space: nowrap; }
 
-      /* ---------- V2.2: galeria de amostras ---------- */
-      .sample-more { text-align: center; font-size: 1.35rem; font-weight: 900; color: var(--ink-dark); margin: 2.4rem 0 0.4rem; }
-      .sample-more-lead { text-align: center; color: var(--muted-dark); font-size: 0.98rem; max-width: 40rem; margin: 0 auto 1.3rem; }
-      .sample-grid { display: grid; gap: 1.2rem; max-width: 64rem; margin: 0 auto; }
-      @media (min-width: 48rem) { .sample-grid { grid-template-columns: repeat(3, 1fr); } }
-      .sample-card { margin: 0; cursor: zoom-in; }
-      .sample-card img { width: 100%; height: auto; border-radius: 0.7rem; border: 1px solid #ddd2ae; box-shadow: 0 16px 34px rgba(60, 48, 14, 0.18); background: #fffdf4; }
-      .sample-card figcaption { padding: 0.7rem 0.2rem 0; text-align: center; }
-      .sample-card figcaption strong { display: block; font-size: 0.95rem; color: var(--ink-dark); }
-      .sample-card figcaption span { display: block; font-size: 0.85rem; color: var(--muted-dark); margin-top: 0.2rem; line-height: 1.45; }
+      /* ---------- V2.3: galeria de amostras (regras em V2.3 acima) ---------- */
 
       /* ---------- V2: desenhos técnicos ---------- */
       .tech-grid { display: grid; gap: 1rem; }
@@ -943,30 +953,21 @@
         <div class="sec-head">
           <span class="kicker">Antes de comprar</span>
           <h2 class="sec-title">Veja uma amostra do produto <span class="amber">antes de comprar.</span></h2>
-          <p class="sec-lead">Esta é a folha real do Projeto 01 — Galinheiro Simples e Barato para 3 Galinhas, do jeito que chega no seu e-mail. Toque na imagem para ampliar e ler cada detalhe.</p>
+          <p class="sec-lead">Estas são 4 folhas reais do produto — do jeito que chegam no seu e-mail. Toque em qualquer folha para ampliar e ler cada detalhe.</p>
         </div>
-        <div class="sample-frame" id="sampleFrame" role="button" tabindex="0" aria-label="Ampliar a folha do Projeto 01">
-          <img src="assets/folha-projeto-01.webp" alt="Folha real do Projeto 01: Galinheiro Simples e Barato para 3 Galinhas, com planta medida, lista de material com custo e passo a passo" width="1654" height="2339" loading="lazy" decoding="async">
-          <span class="pin" style="left:30%;top:17.5%">1</span>
-          <span class="pin" style="left:72%;top:17.5%">2</span>
-          <span class="pin" style="left:20%;top:21%">3</span>
-          <span class="pin" style="left:27%;top:23.5%">4</span>
-          <span class="pin" style="left:50%;top:35%">5</span>
-          <span class="pin" style="left:50%;top:50%">6</span>
-        </div>
-        <p class="zoom-hint">Toque em qualquer folha para ampliar 🔍</p>
-        <ol class="pin-legend">
-          <li><b>1</b><span><strong>Planta baixa com medidas</strong> — abrigo 1,50 × 1,20 m, viveiro 3,00 × 3,00 m, comprimento total 4,50 m.</span></li>
-          <li><b>2</b><span><strong>Vista frontal e altura</strong> — 1,70 m de altura, telhado de fibrocimento.</span></li>
-          <li><b>3</b><span><strong>Ninhos 30 × 30 cm</strong> — o tamanho certo da caixa de ninho, marcado na planta.</span></li>
-          <li><b>4</b><span><strong>Poleiro</strong> — a 0,50 m do chão, na parede oposta aos ninhos.</span></li>
-          <li><b>5</b><span><strong>Lista de material com custo</strong> — cada item com quantidade, preço e total: R$ 241.</span></li>
-          <li><b>6</b><span><strong>Passo a passo</strong> — 16 passos na ordem, da marcação do terreno à revisão final.</span></li>
-        </ol>
-        <p class="ident-close" style="margin-top:1.6rem">Cada um dos 60 projetos segue <strong>a mesma folha</strong>: planta, lista, custo e passo a passo — <strong>1 folha por projeto</strong>, pronta para imprimir.</p>
-        <h3 class="sample-more">Mais 3 folhas reais do produto</h3>
-        <p class="sample-more-lead">Outros tamanhos, a mesma folha: planta com medidas, lista de material com custo e passo a passo — bata o olho e dá para aplicar.</p>
-        <div class="sample-grid">
+        <div class="sample-row">
+          <figure class="sample-card" role="button" tabindex="0" data-sheet="assets/folha-projeto-01.webp" data-sheet-label="Projeto 01" aria-label="Ampliar a folha do Projeto 01">
+            <div class="sheet-wrap">
+              <img src="assets/folha-projeto-01.webp" alt="Folha real do Projeto 01: Galinheiro Simples e Barato para 3 Galinhas, com planta medida, lista de material com custo e passo a passo" width="1654" height="2339" loading="lazy" decoding="async">
+              <span class="pin" style="left:30%;top:17.5%">1</span>
+              <span class="pin" style="left:72%;top:17.5%">2</span>
+              <span class="pin" style="left:20%;top:21%">3</span>
+              <span class="pin" style="left:27%;top:23.5%">4</span>
+              <span class="pin" style="left:50%;top:35%">5</span>
+              <span class="pin" style="left:50%;top:50%">6</span>
+            </div>
+            <figcaption><strong>Projeto 01 — 3 galinhas</strong><span>Galinheiro Simples e Barato · Abrigo 1,50 × 1,20 m · Custo estimado: R$ 241</span></figcaption>
+          </figure>
           <figure class="sample-card" role="button" tabindex="0" data-sheet="assets/folha-projeto-03.webp" data-sheet-label="Projeto 03" aria-label="Ampliar a folha do Projeto 03">
             <img src="assets/folha-projeto-03.webp" alt="Folha real do Projeto 03: Galinheiro Simples e Barato para 10 Galinhas, com planta medida, lista de material com custo e passo a passo" width="1654" height="2339" loading="lazy" decoding="async">
             <figcaption><strong>Projeto 03 — 10 galinhas</strong><span>Galinheiro Simples e Barato · Abrigo 2,00 × 3,00 m · Custo estimado: R$ 364</span></figcaption>
@@ -980,6 +981,26 @@
             <figcaption><strong>Projeto 11 — Viveiro · 30 aves</strong><span>Viveiro Alto com Poleiros · Abrigo 4,00 × 3,00 m · Custo estimado: R$ 949</span></figcaption>
           </figure>
         </div>
+        <p class="zoom-hint">Toque em qualquer folha para ampliar 🔍</p>
+        <ol class="pin-legend">
+          <li><b>1</b><span><strong>Planta baixa com medidas</strong> — abrigo 1,50 × 1,20 m, viveiro 3,00 × 3,00 m, comprimento total 4,50 m.</span></li>
+          <li><b>2</b><span><strong>Vista frontal e altura</strong> — 1,70 m de altura, telhado de fibrocimento.</span></li>
+          <li><b>3</b><span><strong>Ninhos 30 × 30 cm</strong> — o tamanho certo da caixa de ninho, marcado na planta.</span></li>
+          <li><b>4</b><span><strong>Poleiro</strong> — a 0,50 m do chão, na parede oposta aos ninhos.</span></li>
+          <li><b>5</b><span><strong>Lista de material com custo</strong> — cada item com quantidade, preço e total: R$ 241.</span></li>
+          <li><b>6</b><span><strong>Passo a passo</strong> — 16 passos na ordem, da marcação do terreno à revisão final.</span></li>
+        </ol>
+        <p class="ident-close" style="margin-top:1.6rem">Cada um dos 60 projetos segue <strong>a mesma folha</strong>: planta, lista, custo e passo a passo — <strong>1 folha por projeto</strong>, pronta para imprimir.</p>
+        <h3 class="montagem-title">Você consegue montar — passo a passo ilustrado</h3>
+        <p class="montagem-lead">O Projeto 01 sendo montado em 3 passos — bata o olho e dá para aplicar.</p>
+        <figure class="montagem-frame">
+          <img src="assets/montagem-3-passos.webp" alt="Ilustração: homem montando o galinheiro em 3 passos — medindo a base com trena, parafusando as paredes e colocando o telhado e a tela" width="2048" height="684" loading="lazy" decoding="async">
+        </figure>
+        <ol class="montagem-steps">
+          <li><b>1</b><span><strong>Passo 1</strong> — Marque o chão e monte a base com as medidas da folha.</span></li>
+          <li><b>2</b><span><strong>Passo 2</strong> — Levante as paredes com as tábuas e os parafusos da lista.</span></li>
+          <li><b>3</b><span><strong>Passo 3</strong> — Coloque o telhado e a tela — e o galinheiro está pronto.</span></li>
+        </ol>
         <div style="text-align:center;margin-top:1.4rem"><a class="btn" href="#amostra"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
       </div>
     </section>
@@ -1557,7 +1578,6 @@
             if (panel) panel.classList.add('on');
           });
         });
-        var frame = document.getElementById('sampleFrame');
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lbImg');
         var lbCap = document.getElementById('lbCap');
@@ -1575,7 +1595,6 @@
           el.addEventListener('click', function () { openLb(src, label); });
           el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(src, label); } });
         }
-        bindZoom(frame, 'assets/folha-projeto-01.webp', 'Projeto 01');
         document.querySelectorAll('.sample-card').forEach(function (c) {
           bindZoom(c, c.getAttribute('data-sheet'), c.getAttribute('data-sheet-label'));
         });
