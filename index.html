@@ -485,169 +485,267 @@
         .btn { transition: none; }
         .pushbar .btn { animation: none; }
       }
+    
+      /* ---------- V2: hero com vista + folha ---------- */
+      .hero-visual { display: grid; gap: 1rem; margin: 1.9rem auto 0; max-width: 62rem; align-items: start; }
+      @media (min-width: 56rem) { .hero-visual { grid-template-columns: 1.25fr 0.75fr; gap: 1.4rem; } }
+      .hero-visual figure { margin: 0; position: relative; }
+      .hero-visual .hv-view { border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+      .hero-visual .hv-view img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+      @media (min-width: 56rem) { .hero-visual .hv-view img { aspect-ratio: auto; min-height: 100%; } }
+      .hero-visual .hv-sheet { max-width: 19rem; margin: 0 auto; transform: rotate(1.5deg); }
+      .hero-visual .hv-sheet img { width: 100%; height: auto; border-radius: 0.6rem; border: 1px solid #ddd2ae; box-shadow: 0 24px 60px rgba(0,0,0,0.5); background: #fffdf4; }
+      .hero-visual figcaption { text-align: center; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 0.5rem; }
+      .pdf-seal {
+        position: absolute; top: 0.7rem; right: 0.7rem; z-index: 2;
+        background: var(--amber); color: var(--amber-ink); font-weight: 900; font-size: 0.78rem;
+        letter-spacing: 0.1em; padding: 0.4rem 0.75rem; border-radius: 999px; text-transform: uppercase;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      }
+      .hero .btn { max-width: 32rem; margin: 1.4rem auto 0; }
+
+      /* ---------- V2: identificação ---------- */
+      .ident-list { list-style: none; margin: 0 auto; padding: 0; max-width: 46rem; display: grid; gap: 0.9rem; }
+      .ident-list li {
+        display: flex; gap: 0.9rem; align-items: flex-start; background: #fffef9;
+        border-radius: 0.9rem; padding: 1.05rem 1.15rem; box-shadow: 0 8px 20px rgba(60, 48, 14, 0.10);
+        font-size: 1.06rem; font-weight: 600; color: var(--ink-dark); text-align: left;
+      }
+      .ident-list li .x { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #f7e8d5; color: #b3402e; display: grid; place-items: center; font-weight: 900; margin-top: 0.1rem; }
+      .ident-close { text-align: center; max-width: 44rem; margin: 1.8rem auto 0; font-size: 1.08rem; color: var(--muted-dark); }
+      .ident-close strong { color: var(--ink-dark); }
+
+      /* ---------- V2: abas de projetos ---------- */
+      .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.6rem; }
+      .tab-btn {
+        border: 1.5px solid var(--line-soft); background: var(--panel); color: var(--ink);
+        font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+        padding: 0.7rem 1.05rem; border-radius: 999px; line-height: 1.2; text-align: center;
+      }
+      .tab-btn small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+      .tab-btn.on { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+      .tab-btn.on small { color: rgba(36, 26, 2, 0.75); }
+      .tab-panel { display: none; max-width: 44rem; margin: 0 auto; }
+      .tab-panel.on { display: block; }
+      .tab-panel .proj { text-align: left; }
+      .tab-note { text-align: center; color: var(--muted); margin-top: 1.6rem; font-size: 0.98rem; }
+      .tab-note strong { color: var(--amber); }
+      .mat-block { padding: 0.9rem 1.1rem 0; }
+      .mat-block h4, .steps-block h4 { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dark); margin-bottom: 0.55rem; }
+      .table-scroll { overflow-x: auto; border: 1px solid #ddd2ae; border-radius: 0.6rem; background: #fffdf4; }
+      .cost-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; color: #46512f; }
+      .cost-table th { text-align: left; background: #2e4a1e; color: #fff; padding: 0.55rem 0.7rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .cost-table td { padding: 0.5rem 0.7rem; border-top: 1px solid #e9dfc2; }
+      .cost-table td:last-child, .cost-table th:last-child { text-align: right; white-space: nowrap; font-weight: 700; color: var(--ink-dark); }
+      .cost-table tfoot td { font-weight: 900; color: var(--ink-dark); background: #f7e8c8; border-top: 2px solid #2e4a1e; }
+      .cost-note { font-size: 0.82rem; color: var(--muted-dark); margin-top: 0.5rem; line-height: 1.45; }
+      .steps-block { padding: 0.9rem 1.1rem 0; }
+      .steps-block .mini-steps { font-size: 0.92rem; }
+      .ficha .cost-row dt { color: #2e6b1e; }
+      .ficha .cost-row dd { color: #2e6b1e; }
+      .ficha .cost-row dd span { font-weight: 600; font-size: 0.85rem; color: var(--muted-dark); }
+      .proj-media.sheet-only { grid-template-columns: 1fr; }
+      .proj-media.sheet-only img { aspect-ratio: auto; object-fit: contain; background: #fffdf4; }
+
+      /* ---------- V2: amostra com zoom ---------- */
+      .sample-frame { position: relative; max-width: 40rem; margin: 0 auto; cursor: zoom-in; }
+      .sample-frame img { width: 100%; height: auto; border-radius: 0.7rem; border: 1px solid #ddd2ae; box-shadow: 0 16px 34px rgba(60, 48, 14, 0.18); background: #fffdf4; }
+      .pin {
+        position: absolute; width: 1.9rem; height: 1.9rem; margin: -0.95rem 0 0 -0.95rem;
+        border-radius: 50%; background: var(--amber); color: var(--amber-ink);
+        font-weight: 900; font-size: 0.95rem; display: grid; place-items: center;
+        border: 2px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.4); cursor: zoom-in;
+      }
+      .pin-legend { list-style: none; margin: 1.4rem auto 0; padding: 0; max-width: 40rem; display: grid; gap: 0.55rem; }
+      .pin-legend li { display: flex; gap: 0.7rem; align-items: baseline; font-size: 0.98rem; color: var(--ink-dark); }
+      .pin-legend b { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--amber); color: var(--amber-ink); display: inline-grid; place-items: center; font-size: 0.85rem; transform: translateY(0.25rem); }
+      .zoom-hint { text-align: center; color: var(--muted-dark); font-size: 0.92rem; margin-top: 0.9rem; font-weight: 600; }
+      .lightbox {
+        position: fixed; inset: 0; z-index: 1000; background: rgba(5, 12, 3, 0.94);
+        display: none; align-items: center; justify-content: center; padding: 1rem;
+      }
+      .lightbox.on { display: flex; }
+      .lightbox .lb-scroll { max-width: 100%; max-height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; }
+      .lightbox img { width: 100%; max-width: 56rem; height: auto; border-radius: 0.5rem; }
+      .lightbox .lb-close {
+        position: fixed; top: 0.8rem; right: 0.8rem; z-index: 1001; width: 2.8rem; height: 2.8rem;
+        border-radius: 50%; border: none; background: var(--amber); color: var(--amber-ink);
+        font-size: 1.4rem; font-weight: 900; cursor: pointer; line-height: 1;
+      }
+      .lightbox .lb-cap { position: fixed; bottom: 0.9rem; left: 50%; transform: translateX(-50%); color: var(--ink); font-size: 0.85rem; font-weight: 700; background: rgba(0,0,0,0.6); padding: 0.4rem 0.9rem; border-radius: 999px; white-space: nowrap; }
+
+      /* ---------- V2: desenhos técnicos ---------- */
+      .tech-grid { display: grid; gap: 1rem; }
+      @media (min-width: 56rem) { .tech-grid { grid-template-columns: repeat(3, 1fr); } }
+      .tech-card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: 1.1rem; overflow: hidden; }
+      .tech-card svg { width: 100%; height: auto; background: #f8f3df; }
+      .tech-card .tc-body { padding: 1.1rem 1.15rem 1.25rem; }
+      .tech-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 0.35rem; }
+      .tech-card p { color: var(--muted); font-size: 0.95rem; }
+      .tech-note { text-align: center; color: var(--muted); margin-top: 1.6rem; font-size: 0.98rem; }
+      .tech-note strong { color: var(--amber); }
+
+      /* ---------- V2: planilha ---------- */
+      .planilha-wrap { max-width: 46rem; margin: 0 auto; }
+      .planilha-wrap .cost-table th { background: #2e4a1e; }
+      .faixas { display: grid; gap: 0.9rem; margin-top: 1.4rem; }
+      @media (min-width: 48rem) { .faixas { grid-template-columns: repeat(3, 1fr); } }
+      .faixa { background: #fffef9; border: 1.5px solid rgba(201, 122, 6, 0.4); border-radius: 1rem; padding: 1.1rem 1rem; text-align: center; }
+      .faixa h3 { font-size: 1rem; font-weight: 800; color: var(--ink-dark); margin-bottom: 0.25rem; }
+      .faixa .fx-price { font-size: 1.5rem; font-weight: 900; color: var(--amber-dark); }
+      .faixa p { font-size: 0.9rem; color: var(--muted-dark); margin-top: 0.25rem; }
+      .exemplo-tag {
+        display: inline-block; background: var(--amber); color: var(--amber-ink); font-weight: 900;
+        font-size: 0.75rem; letter-spacing: 0.1em; padding: 0.35rem 0.8rem; border-radius: 999px; text-transform: uppercase;
+      }
+
+      /* ---------- V2: ovo honesto ---------- */
+      .egg-honest { max-width: 44rem; margin: 0 auto; text-align: center; }
+      .egg-honest p { color: var(--muted); font-size: 1.08rem; margin-bottom: 0.9rem; }
+      .egg-honest p:last-child { margin-bottom: 0; }
+      .egg-honest strong { color: var(--ink); }
+
+      /* ---------- V2: volumes + capas ---------- */
+      .vol-covers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.9rem; }
+      .vol-cover {
+        aspect-ratio: 3 / 4; border-radius: 0.5rem; padding: 0.7rem 0.6rem;
+        background: linear-gradient(160deg, #2e4a1e, #16290c); border: 1px solid rgba(246,168,35,0.5);
+        color: #f6f3e7; display: flex; flex-direction: column; box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+      }
+      .vol-cover .vc-num { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.14em; color: var(--amber); }
+      .vol-cover h3 { font-size: 0.92rem; font-weight: 900; line-height: 1.15; margin-top: 0.35rem; }
+      .vol-cover .vc-count { margin-top: auto; font-size: 1.25rem; font-weight: 900; color: var(--amber); line-height: 1.1; }
+      .vol-cover .vc-count small { display: block; font-size: 0.62rem; font-weight: 700; color: rgba(246,243,231,0.75); letter-spacing: 0.06em; }
+      .vol-cover .vc-range { font-size: 0.68rem; font-weight: 700; color: rgba(246,243,231,0.85); margin-top: 0.2rem; }
+      .phone .screen .vol-covers { padding: 0.9rem; }
+      .vol-list { display: grid; gap: 0.9rem; margin-top: 1.2rem; }
+      .vol-list .vol { background: #fffef9; }
+
+      /* ---------- V2: pra quem é / não é ---------- */
+      .who-grid { display: grid; gap: 1rem; max-width: 56rem; margin: 0 auto; }
+      @media (min-width: 48rem) { .who-grid { grid-template-columns: 1fr 1fr; } }
+      .who-card { border-radius: 1.1rem; padding: 1.5rem 1.35rem; }
+      .who-card.yes { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1.5px solid rgba(99,199,77,0.5); }
+      .who-card.no { background: #fffef9; border: 1.5px solid rgba(179,64,46,0.4); }
+      .who-card h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 0.8rem; }
+      .who-card.yes h3 { color: var(--green); }
+      .who-card.no h3 { color: #b3402e; }
+      .who-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+      .who-card li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.99rem; line-height: 1.45; }
+      .who-card.yes li { color: var(--ink); }
+      .who-card.no li { color: var(--ink-dark); }
+      .who-card li b { flex: none; }
+
+      /* ---------- V2: autor ---------- */
+      .author-grid { display: grid; gap: 1.8rem; align-items: center; max-width: 56rem; margin: 0 auto; }
+      @media (min-width: 56rem) { .author-grid { grid-template-columns: 0.85fr 1.15fr; gap: 2.6rem; } }
+      .author-photo { margin: 0; }
+      .author-photo img { width: 100%; max-width: 22rem; margin: 0 auto; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 1.1rem; border: 2px solid var(--amber); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+      .author-photo figcaption { text-align: center; margin-top: 0.7rem; font-weight: 800; color: var(--ink); }
+      .author-photo figcaption span { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+      .author-text h3 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 900; margin-bottom: 0.9rem; }
+      .author-text p { color: var(--muted); font-size: 1.06rem; margin-bottom: 0.9rem; }
+      .author-text p strong { color: var(--ink); }
+      .author-stats { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.3rem; }
+      .author-stat { background: rgba(246,168,35,0.08); border: 1.5px solid var(--line); border-radius: 0.9rem; padding: 0.8rem 1.1rem; }
+      .author-stat b { display: block; font-size: 1.7rem; font-weight: 900; color: var(--amber); line-height: 1.1; }
+      .author-stat span { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+
+      /* ---------- V2: selos da oferta ---------- */
+      .seal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.2rem; }
+      .seal {
+        display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 800; font-size: 0.9rem;
+        border: 1.5px solid rgba(99,199,77,0.5); background: rgba(99,199,77,0.08); color: #9fe870;
+        padding: 0.5rem 1rem; border-radius: 999px;
+      }
+      .seal svg { color: var(--green); flex: none; }
+
+      .vol-list .vol p { color: var(--muted-dark); }
+      .vol-list .vol p b { color: var(--ink-dark); }
+      .bonus-grid { display: grid; gap: 1rem; }
+      @media (min-width: 40rem) { .bonus-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 64rem) { .bonus-grid { grid-template-columns: repeat(3, 1fr); } }
+      .bonus-grid .bonus { display: flex; flex-direction: column; }
+      .bonus-grid .bonus .cover { margin: 0 auto 1rem; }
+
+      .cta-center { text-align: center; }
+      .cta-center .btn { max-width: 32rem; margin-left: auto; margin-right: auto; }
+      @media (max-width: 40rem) {
+        .tab-panel .proj-head { flex-wrap: wrap; }
+        .tab-panel .destaque-tag { margin-left: 0; margin-top: 0.5rem; }
+      }
+      .kit-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+      .kit-strip img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
     </style>
   </head>
   <body>
-
-    <!-- ============ FAIXA SUPERIOR ============ -->
+    <!-- ============ 0 · FAIXA DO TOPO ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span><b>PREÇO DE LANÇAMENTO</b> · 60 projetos prontos de galinheiro e viveiro · 4 volumes + 5 bônus · Acesso digital imediato · Garantia de 7 dias ·&nbsp;</span>
-        <span><b>PREÇO DE LANÇAMENTO</b> · 60 projetos prontos de galinheiro e viveiro · 4 volumes + 5 bônus · Acesso digital imediato · Garantia de 7 dias ·&nbsp;</span>
+        <span>Produto digital em PDF · <b>60 projetos</b> de galinheiro e viveiro · Acesso imediato no e-mail · <b>Garantia de 7 dias</b> ·&nbsp;</span>
+        <span>Produto digital em PDF · <b>60 projetos</b> de galinheiro e viveiro · Acesso imediato no e-mail · <b>Garantia de 7 dias</b> ·&nbsp;</span>
       </div>
     </div>
 
     <!-- ============ 1 · PRIMEIRA DOBRA ============ -->
     <header class="hero">
       <div class="wrap">
-        <h1><span class="amber">60 Projetos Prontos para Construir</span> Galinheiro no Quintal, <span class="amber">Medidos, Listados e com Preço.</span></h1>
-        <p class="hero-sub">O galinheiro e o viveiro, cada um numa folha: <strong>planta medida e lista de material</strong> antes de comprar uma tábua.</p>
-        <div class="kit">
-          <img src="assets/img-00.webp" alt="Kit completo dos 60 projetos: os 4 volumes impressos, o tablet com o método um projeto, uma folha, as capas dos 5 bônus e os selos de 60 projetos, 4 volumes e mais 5 bônus, sobre a mesa do quintal com o galinheiro ao pôr do sol ao fundo" width="1920" height="1280" / decoding="async" fetchpriority="high">
+        <h1>O galinheiro certo pro seu quintal: <span class="amber">medido, com lista de material e fechado contra bicho,</span> antes da primeira tábua.</h1>
+        <p class="hero-sub">60 projetos prontos de 3 a 80 galinhas, cada um com <strong>planta em metros, lista do que comprar, passo a passo e o erro que você precisa evitar.</strong> Imprima e leve na loja, ou entregue pra quem vai construir.</p>
+        <div class="hero-visual">
+          <figure>
+            <div class="hv-view"><img src="assets/img-02.webp" alt="Galinheiro simples de paletes com telha de fibrocimento e piquete de tela com 6 galinhas no quintal, embaixo da mangueira" width="1000" height="1000" decoding="async" fetchpriority="high"></div>
+            <figcaption>Projeto 02 · Galinheiro de palete pra 6 galinhas</figcaption>
+          </figure>
+          <figure class="hv-sheet">
+            <span class="pdf-seal">PDF digital</span>
+            <img src="assets/folha-projeto-02.webp" alt="Folha técnica real do Projeto 02: planta medida, lista de material com custo e passo a passo" width="1654" height="2339" decoding="async">
+            <figcaption>A folha técnica real do projeto</figcaption>
+          </figure>
         </div>
         <ul class="chips">
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plantas medidas</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lista de material completa</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Acesso imediato</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lista de material com custo</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 folha por projeto</li>
         </ul>
-        <a class="btn" href="#detalhes">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
-          Quero meus projetos agora
-        </a>
+        <a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a>
         <p class="btn-line">Pagamento único · Sem assinatura · Garantia de 7 dias</p>
       </div>
     </header>
 
-    <!-- ============ 1B · OVOS E ECONOMIA ============ -->
-    <section class="ovos">
+    <!-- ============ 2 · IDENTIFICAÇÃO ============ -->
+    <section class="light">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">Ovos do seu quintal</span>
-          <h2 class="sec-title">30 Galinhas, 1 Ovo por Dia Cada Uma — <span class="amber">e o Galinheiro Se Paga Sozinho</span></h2>
-          <p class="sec-lead">Quem constrói galinheiro de verdade não coloca 6 galinhas — coloca 30 para mais. E com 30 galinhas botando 1 ovo por dia, a conta do seu quintal fica assim:</p>
+          <span class="kicker">Se identificou?</span>
+          <h2 class="sec-title">Você já assistiu um monte de vídeo de galinheiro… <span class="amber">e ninguém te deu a medida.</span></h2>
         </div>
-        <div class="ovos-grid">
-          <div class="ovo-stat">
-            <span class="big">30</span>
-            <span class="cap">Ovos por dia</span>
-            <span class="sub">30 galinhas × 1 ovo por dia cada uma — ovo fresco todo dia, direto do ninho</span>
-          </div>
-          <div class="ovo-stat">
-            <span class="big">10.950</span>
-            <span class="cap">Ovos por ano</span>
-            <span class="sub">30 ovos por dia, todos os dias — cerca de 900 ovos por mês, o ano inteiro</span>
-          </div>
-          <div class="ovo-stat">
-            <span class="big">R$ <span class="hl">16.425</span></span>
-            <span class="cap">Por ano, vendendo os ovos</span>
-            <span class="sub">Cada ovo vendido a R$ 1,50 = R$ 45 por dia, R$ 1.350 por mês, R$ 16.425 por ano</span>
-          </div>
-        </div>
-        <p class="natural">E não é ovo qualquer: é <strong>ovo fresco, natural, sem conservantes</strong> — você sabe exatamente o que a sua galinha comeu e de onde cada ovo veio. <strong>E ainda sobra para vender.</strong></p>
-        <a class="btn" href="#detalhes">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
-          Quero construir meu galinheiro
-        </a>
+        <ul class="ident-list">
+          <li><span class="x">✕</span><span><strong>Mostram pronto, mas não dizem o comprimento.</strong> Você vê o galinheiro bonito no vídeo e continua sem saber quanto mede cada parede.</span></li>
+          <li><span class="x">✕</span><span><strong>Falam o valor total, mas não a lista.</strong> Sem a lista, você compra errado, sobra material e o barato sai caro.</span></li>
+          <li><span class="x">✕</span><span><strong>Ninguém conta que a tela tem que ser enterrada, que poleiro redondo derruba a galinha à noite, que telha sem caibro arreia.</strong> É o detalhe que o vídeo não mostra — e é ele que derruba a obra.</span></li>
+        </ul>
+        <p class="ident-close">Aqui não tem vídeo prometendo milagre: tem <strong>medida, lista e passo a passo</strong> — folha por folha, do jeito que a loja e o pedreiro entendem.</p>
       </div>
     </section>
 
-    <!-- ============ 2 · BENEFÍCIOS + VOLUMES ============ -->
-    <section>
+    <!-- ============ 3 · QUANTAS GALINHAS VOCÊ QUER TER? ============ -->
+    <section id="projetos">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">O que você recebe</span>
-          <h2 class="sec-title">Cada Obra no Papel, <span class="amber">Antes da Primeira Tábua</span></h2>
-          <p class="sec-lead">Um projeto, uma folha, tudo o que você precisa para começar: você sabe o que vai construir e exatamente o que comprar.</p>
+          <span class="kicker">Escolha o tamanho</span>
+          <h2 class="sec-title">Quantas galinhas <span class="amber">você quer ter?</span></h2>
+          <p class="sec-lead">Toque no tamanho e veja a ficha real do projeto: medidas, lista de material com custo, passo a passo e o erro a evitar. Do galinheiro de 3 galinhas ao de 30, com viveiro.</p>
         </div>
-        <div class="benefit-grid">
-          <article class="benefit">
-            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21 21 3v18z"/><path d="M7 17h4"/><path d="M17 7v4"/></svg></span>
-            <h3>60 Projetos Medidos</h3>
-            <p>Galinheiros pequenos, médios e grandes, viveiros e cercados para o quintal e o sítio pequeno — tudo medido em metros e centímetros.</p>
-          </article>
-          <article class="benefit">
-            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h16"/><path d="M10 10v10"/></svg></span>
-            <h3>Lista de Material Completa</h3>
-            <p>Saiba <strong>exatamente o que comprar</strong> antes de ir à loja — a lista completa em cada um dos 60 projetos.</p>
-          </article>
-          <article class="benefit">
-            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
-            <h3>Acesso Imediato e Vitalício</h3>
-            <p>Acesso por e-mail logo após o pagamento. Guarde os PDFs no celular, no tablet ou no computador — são seus para sempre.</p>
-          </article>
-          <article class="benefit">
-            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span>
-            <h3>Pronto para Imprimir</h3>
-            <p>Imprima qualquer folha para usar na obra e entregue para quem for te ajudar a construir.</p>
-          </article>
-          <article class="benefit">
-            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
-            <h3>Garantia de 7 Dias</h3>
-            <p>Use as plantas no seu quintal. Se elas não entregarem o valor que você esperava, peça o reembolso em até 7 dias.</p>
-          </article>
-          <article class="benefit">
-            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8s-4 0-4-3a2 2 0 0 1 4 0z"/><path d="M12 8s4 0 4-3a2 2 0 0 0-4 0z"/></svg></span>
-            <h3>5 Bônus, Projetos Extras</h3>
-            <p>Planilha de orçamento, guia do material reutilizado, comedouros e bebedouros, ventilação e planejador do quintal, <strong>inclusos hoje</strong>.</p>
-          </article>
+        <div class="tabs" role="tablist" aria-label="Quantidade de galinhas">
+          <button class="tab-btn on" type="button" role="tab" aria-selected="true" data-tab="tab-p01">3<small>3 galinhas</small></button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-p02">6<small>6 galinhas</small></button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-p03">10<small>10 galinhas</small></button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-p04">15<small>15 galinhas</small></button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-p29">30+<small>30 galinhas</small></button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-p11">Viveiros<small>com poleiros</small></button>
         </div>
-        <div class="vol-grid">
-          <article class="vol">
-            <span class="num">01</span>
-            <div>
-              <h3>Galinheiros Pequenos</h3>
-              <p><b>18 projetos</b> · para 4 a 12 aves, quintais pequenos e primeiros plantéis</p>
-            </div>
-          </article>
-          <article class="vol">
-            <span class="num">02</span>
-            <div>
-              <h3>Galinheiros Médios</h3>
-              <p><b>16 projetos</b> · para 12 a 30 aves, com viveiro acoplado e ninhos externos</p>
-            </div>
-          </article>
-          <article class="vol">
-            <span class="num">03</span>
-            <div>
-              <h3>Galinheiros Grandes</h3>
-              <p><b>14 projetos</b> · para 30 a 80 aves, para quem cria no sítio pequeno</p>
-            </div>
-          </article>
-          <article class="vol">
-            <span class="num">04</span>
-            <div>
-              <h3>Viveiros e Cercados</h3>
-              <p><b>12 projetos</b> · viveiros altos, cercados e áreas de pastejo das aves</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 3 · GALERIA EM CARROSSEL: 14 DOS 60 PROJETOS ============ -->
-    <section class="gallery" id="detalhes">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">Folhas reais dos projetos</span>
-          <h2 class="sec-title">Por Dentro <span class="amber">da Biblioteca Completa</span></h2>
-          <p class="sec-lead">Páginas reais dos volumes: primeiro a obra pronta, depois a planta técnica com todas as medidas. A galeria passa sozinha — arraste para o lado ou use as setas.</p>
-        </div>
-        <div class="carousel" data-carousel>
-          <div class="car-viewport">
-            <div class="car-track">
-<article class="proj destaque">
-  <div class="proj-head" style="background:#b96f06">
-    <span class="proj-num">NOVO</span>
-    <h3>Galinheiro Simples e Barato para 3 Galinhas</h3>
-    <span class="destaque-tag">O mais simples do Brasil</span>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-01.webp" alt="Galinheiro simples de paletes com telha de fibrocimento e piquete de tela com 3 galinhas no quintal" width="1600" height="1600" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 3 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
+<div class="tab-panel on" id="tab-p01" role="tabpanel"><article class="proj"><div class="proj-head" style="background:#2e4a1e"><span class="proj-num">PROJETO 01</span><h3>Galinheiro Simples e Barato para 3 Galinhas</h3><span class="destaque-tag">O mais simples do Brasil</span></div><div class="proj-media"><figure><img src="assets/img-01.webp" alt="Galinheiro simples de paletes com telha de fibrocimento e piquete de tela com 3 galinhas no quintal" width="1600" height="1600" loading="lazy" / decoding="async"><figcaption>Vista realista</figcaption></figure><figure class="plan-fig"><svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 3 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
 <rect width="400" height="300" fill="#f8f3df"/>
 <rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
 <text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
@@ -679,47 +777,8 @@
 <text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Abrigo de paletes</text>
 <text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Piquete de tela 3 × 3 m</text>
 <text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Ninho e poleiro a 50 cm</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>3 galinhas</dd></div>
-    <div><dt>Abrigo</dt><dd>1,50 × 1,20 m</dd></div>
-    <div><dt>Piquete</dt><dd>3,00 × 3,00 m de tela</dd></div>
-    <div><dt>Área total</dt><dd>Cerca de 11 m²</dd></div>
-    <div><dt>Ninho</dt><dd>30 × 30 cm</dd></div>
-    <div><dt>Poleiro</dt><dd>A 50 cm do chão</dd></div>
-    <div><dt>Telhado</dt><dd>Fibrocimento ou telha ecológica</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
-    <div><dt>Tempo de obra</dt><dd>1 fim de semana</dd></div>
-    <div><dt>Estrutura</dt><dd>Madeira reaproveitada e paletes</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>Paletes e madeira reaproveitada</li><li>Tela galvanizada para o piquete</li><li>Telha de fibrocimento ou ecológica</li><li>Caixa de ninho de 30 × 30 cm</li><li>Comedouro e bebedouro suspensos</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Monte o abrigo com os paletes</li><li>Instale o ninho e o poleiro a 50 cm</li><li>Cubra com a telha</li><li>Cerque o piquete de 3 × 3 m com a tela</li><li>Pendure comedouro e bebedouro</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Fechar o piquete só nas laterais: feche também por cima — galinha voa baixo e predador entra por onde estiver aberto.</p>
-</article>
-<article class="proj destaque">
-  <div class="proj-head" style="background:#b96f06">
-    <span class="proj-num">NOVO</span>
-    <h3>Galinheiro Simples e Barato para 6 Galinhas</h3>
-    <span class="destaque-tag">Simples e barato</span>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-02.webp" alt="Galinheiro simples de paletes com telha de fibrocimento e piquete de tela com 6 galinhas no quintal, embaixo da mangueira" width="1600" height="1600" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 6 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
+</svg><figcaption>Planta técnica</figcaption></figure></div><dl class="ficha"><div><dt>Capacidade</dt><dd>3 galinhas</dd></div><div><dt>Abrigo</dt><dd>1,50 × 1,20 m</dd></div><div><dt>Piquete</dt><dd>3,00 × 3,00 m</dd></div><div><dt>Altura</dt><dd>1,70 m</dd></div><div><dt>Dificuldade</dt><dd>Fácil</dd></div><div><dt>Tempo de obra</dt><dd>1 fim de semana</dd></div><div><dt>Base</dt><dd>Paletes nivelados no solo</dd></div><div><dt>Telhado</dt><dd>Fibrocimento</dd></div><div class="cost-row"><dt>Custo estimado</dt><dd>R$ 602 <span>(+10% reserva: R$ 662)</span></dd></div></dl><div class="mat-block"><h4>Lista de material e custo</h4><div class="table-scroll"><table class="cost-table"><thead><tr><th>Material</th><th>Qtd.</th><th>Total</th></tr></thead><tbody><tr><td>Pallet HT em bom estado</td><td>10</td><td>R$ 120</td></tr><tr><td>Caibro 5 x 5 cm x 3,00 m</td><td>6</td><td>R$ 108</td></tr><tr><td>Tela soldada malha 25 mm</td><td>15</td><td>R$ 186</td></tr><tr><td>Telha de fibrocimento 2,44 x 1,10 m</td><td>2</td><td>R$ 64</td></tr><tr><td>Tábua pinus 2,5 x 15 cm x 3,00 m (ninhos)</td><td>2</td><td>R$ 36</td></tr><tr><td>Vara de poleiro 3,00 m</td><td>1</td><td>R$ 15</td></tr><tr><td>Kit parafusos e pregos</td><td>1 kit</td><td>R$ 45</td></tr><tr><td>Dobradiça</td><td>2</td><td>R$ 16</td></tr><tr><td>Trinco</td><td>1</td><td>R$ 12</td></tr></tbody><tfoot><tr><td colspan="2">Custo estimado do projeto</td><td>R$ 602</td></tr></tfoot></table></div><p class="cost-note">Preços de referência 2026 (sem mão de obra). Some 10% de reserva ao orçar: o total com reserva é <strong>R$ 662</strong>.</p></div><div class="steps-block"><h4>Passos da obra</h4><ol class="mini-steps"><li>Monte o abrigo com os paletes</li><li>Instale o ninho e o poleiro a 50 cm</li><li>Cubra com a telha</li><li>Cerque o piquete de 3 × 3 m com a tela</li><li>Pendure comedouro e bebedouro</li></ol></div><p class="erro"><strong>Erro a evitar:</strong> Fechar o piquete só nas laterais: feche também por cima — galinha voa baixo e predador entra por onde estiver aberto.</p></article></div>
+<div class="tab-panel" id="tab-p02" role="tabpanel"><article class="proj"><div class="proj-head" style="background:#2e4a1e"><span class="proj-num">PROJETO 02</span><h3>Galinheiro Simples e Barato para 6 Galinhas</h3></div><div class="proj-media"><figure><img src="assets/img-02.webp" alt="Galinheiro simples de paletes com telha de fibrocimento e piquete de tela com 6 galinhas no quintal, embaixo da mangueira" width="1600" height="1600" loading="lazy" / decoding="async"><figcaption>Vista realista</figcaption></figure><figure class="plan-fig"><svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 6 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
 <rect width="400" height="300" fill="#f8f3df"/>
 <rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
 <text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
@@ -752,48 +811,8 @@
 <text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Abrigo de paletes</text>
 <text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Piquete de tela 3 × 3 m</text>
 <text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · 2 ninhos e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>6 galinhas</dd></div>
-    <div><dt>Abrigo</dt><dd>2,00 × 1,50 m</dd></div>
-    <div><dt>Área do abrigo</dt><dd>3 m²</dd></div>
-    <div><dt>Piquete</dt><dd>3,00 × 3,00 m de tela</dd></div>
-    <div><dt>Ninhos</dt><dd>2 de 30 × 30 cm</dd></div>
-    <div><dt>Poleiro</dt><dd>20 a 25 cm por ave</dd></div>
-    <div><dt>Altura</dt><dd>1,80 m</dd></div>
-    <div><dt>Telhado</dt><dd>Fibrocimento</dd></div>
-    <div><dt>Estrutura</dt><dd>Paletes e madeira reaproveitada</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
-    <div><dt>Tempo de obra</dt><dd>1 fim de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>Paletes e madeira reaproveitada</li><li>Tela galvanizada para o piquete 3 × 3 m</li><li>Telha de fibrocimento</li><li>2 caixas de ninho de 30 × 30 cm</li><li>Poleiro de ripa larga</li><li>Comedouro e bebedouro suspensos</li><li>Parafusos, dobradiças e trinco</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Nivele o chão e monte a base de paletes</li><li>Levante o abrigo de 2,00 × 1,50 m</li><li>Instale os 2 ninhos e o poleiro</li><li>Cubra com a telha de fibrocimento</li><li>Cerque o piquete e pendure comedouro e bebedouro</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Poleiro fino ou redondo demais: a galinha não firma a pata e cai à noite — use ripa larga, com os cantos lixados.</p>
-</article>
-<article class="proj destaque">
-  <div class="proj-head" style="background:#b96f06">
-    <span class="proj-num">NOVO</span>
-    <h3>Galinheiro Simples e Barato para 10 Galinhas</h3>
-    <span class="destaque-tag">Simples e barato</span>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-03.webp" alt="Galinheiro simples de paletes com telha de fibrocimento, piquete de tela comprido e 10 galinhas com comedouro suspenso no quintal" width="1600" height="1600" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 10 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
+</svg><figcaption>Planta técnica</figcaption></figure></div><dl class="ficha"><div><dt>Capacidade</dt><dd>6 galinhas</dd></div><div><dt>Abrigo</dt><dd>2,00 × 1,50 m</dd></div><div><dt>Piquete</dt><dd>3,00 × 3,00 m</dd></div><div><dt>Altura</dt><dd>1,80 m</dd></div><div><dt>Dificuldade</dt><dd>Fácil</dd></div><div><dt>Tempo de obra</dt><dd>1 fim de semana</dd></div><div><dt>Base</dt><dd>Paletes nivelados no solo</dd></div><div><dt>Telhado</dt><dd>Fibrocimento</dd></div><div class="cost-row"><dt>Custo estimado</dt><dd>R$ 674 <span>(+10% reserva: R$ 741)</span></dd></div></dl><div class="mat-block"><h4>Lista de material e custo</h4><div class="table-scroll"><table class="cost-table"><thead><tr><th>Material</th><th>Qtd.</th><th>Total</th></tr></thead><tbody><tr><td>Pallet HT em bom estado</td><td>13</td><td>R$ 156</td></tr><tr><td>Caibro 5 x 5 cm x 3,00 m</td><td>7</td><td>R$ 126</td></tr><tr><td>Tela soldada malha 25 mm</td><td>15</td><td>R$ 186</td></tr><tr><td>Telha de fibrocimento 2,44 x 1,10 m</td><td>2</td><td>R$ 64</td></tr><tr><td>Tábua pinus 2,5 x 15 cm x 3,00 m (ninhos)</td><td>3</td><td>R$ 54</td></tr><tr><td>Vara de poleiro 3,00 m</td><td>1</td><td>R$ 15</td></tr><tr><td>Kit parafusos e pregos</td><td>1 kit</td><td>R$ 45</td></tr><tr><td>Dobradiça</td><td>2</td><td>R$ 16</td></tr><tr><td>Trinco</td><td>1</td><td>R$ 12</td></tr></tbody><tfoot><tr><td colspan="2">Custo estimado do projeto</td><td>R$ 674</td></tr></tfoot></table></div><p class="cost-note">Preços de referência 2026 (sem mão de obra). Some 10% de reserva ao orçar: o total com reserva é <strong>R$ 741</strong>.</p></div><div class="steps-block"><h4>Passos da obra</h4><ol class="mini-steps"><li>Nivele o chão e monte a base de paletes</li><li>Levante o abrigo de 2,00 × 1,50 m</li><li>Instale os 2 ninhos e o poleiro</li><li>Cubra com a telha de fibrocimento</li><li>Cerque o piquete e pendure comedouro e bebedouro</li></ol></div><p class="erro"><strong>Erro a evitar:</strong> Poleiro fino ou redondo demais: a galinha não firma a pata e cai à noite — use ripa larga, com os cantos lixados.</p></article></div>
+<div class="tab-panel" id="tab-p03" role="tabpanel"><article class="proj"><div class="proj-head" style="background:#2e4a1e"><span class="proj-num">PROJETO 03</span><h3>Galinheiro Simples e Barato para 10 Galinhas</h3></div><div class="proj-media"><figure><img src="assets/img-03.webp" alt="Galinheiro simples de paletes com telha de fibrocimento, piquete de tela comprido e 10 galinhas com comedouro suspenso no quintal" width="1600" height="1600" loading="lazy" / decoding="async"><figcaption>Vista realista</figcaption></figure><figure class="plan-fig"><svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 10 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
 <rect width="400" height="300" fill="#f8f3df"/>
 <rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
 <text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
@@ -827,48 +846,8 @@
 <text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Abrigo de paletes</text>
 <text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Piquete de tela 4 × 3 m</text>
 <text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · 3 ninhos e poleiros</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>10 galinhas</dd></div>
-    <div><dt>Abrigo</dt><dd>2,00 × 3,00 m</dd></div>
-    <div><dt>Área do abrigo</dt><dd>6 m²</dd></div>
-    <div><dt>Piquete</dt><dd>4,00 × 3,00 m de tela</dd></div>
-    <div><dt>Ninhos</dt><dd>3 de 30 × 30 cm</dd></div>
-    <div><dt>Poleiros</dt><dd>2 barras de 2 m</dd></div>
-    <div><dt>Altura</dt><dd>1,90 m</dd></div>
-    <div><dt>Telhado</dt><dd>Fibrocimento</dd></div>
-    <div><dt>Estrutura</dt><dd>Paletes e madeira reaproveitada</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
-    <div><dt>Tempo de obra</dt><dd>1 a 2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>Paletes e madeira reaproveitada</li><li>Tela galvanizada para o piquete 4 × 3 m</li><li>Telhas de fibrocimento</li><li>3 caixas de ninho de 30 × 30 cm</li><li>2 barras de poleiro</li><li>Comedouro e bebedouro suspensos</li><li>Parafusos, dobradiças e trinco</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Marque o abrigo de 2,00 × 3,00 m e monte a base</li><li>Levante a estrutura de paletes e caibros</li><li>Instale os 3 ninhos, os poleiros e a porta</li><li>Cubra com fibrocimento, com caimento</li><li>Cerque o piquete de 4 × 3 m e pendure comedouro e bebedouro</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Comedouro no chão: a galinha cisca a ração para fora e suja a água — pendure tudo na altura do peito das aves.</p>
-</article>
-<article class="proj destaque">
-  <div class="proj-head" style="background:#b96f06">
-    <span class="proj-num">NOVO</span>
-    <h3>Galinheiro Simples e Barato para 15 Galinhas</h3>
-    <span class="destaque-tag">Simples e barato</span>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-04.webp" alt="Galinheiro grande e simples de paletes com telha de fibrocimento, janelas de tela dos dois lados, piquete comprido e 15 galinhas no quintal" width="1600" height="1600" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 15 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
+</svg><figcaption>Planta técnica</figcaption></figure></div><dl class="ficha"><div><dt>Capacidade</dt><dd>10 galinhas</dd></div><div><dt>Abrigo</dt><dd>2,00 × 3,00 m</dd></div><div><dt>Piquete</dt><dd>4,00 × 3,00 m</dd></div><div><dt>Altura</dt><dd>1,90 m</dd></div><div><dt>Dificuldade</dt><dd>Fácil</dd></div><div><dt>Tempo de obra</dt><dd>1 a 2 fins de semana</dd></div><div><dt>Base</dt><dd>Paletes nivelados no solo</dd></div><div><dt>Telhado</dt><dd>Fibrocimento</dd></div><div class="cost-row"><dt>Custo estimado</dt><dd>R$ 909 <span>(+10% reserva: R$ 1.000)</span></dd></div></dl><div class="mat-block"><h4>Lista de material e custo</h4><div class="table-scroll"><table class="cost-table"><thead><tr><th>Material</th><th>Qtd.</th><th>Total</th></tr></thead><tbody><tr><td>Pallet HT em bom estado</td><td>19</td><td>R$ 228</td></tr><tr><td>Caibro 5 x 5 cm x 3,00 m</td><td>8</td><td>R$ 144</td></tr><tr><td>Tela soldada malha 25 mm</td><td>17</td><td>R$ 211</td></tr><tr><td>Telha de fibrocimento 2,44 x 1,10 m</td><td>4</td><td>R$ 128</td></tr><tr><td>Tábua pinus 2,5 x 15 cm x 3,00 m (ninhos)</td><td>5</td><td>R$ 90</td></tr><tr><td>Vara de poleiro 3,00 m</td><td>1</td><td>R$ 15</td></tr><tr><td>Kit parafusos e pregos</td><td>1 kit</td><td>R$ 65</td></tr><tr><td>Dobradiça</td><td>2</td><td>R$ 16</td></tr><tr><td>Trinco</td><td>1</td><td>R$ 12</td></tr></tbody><tfoot><tr><td colspan="2">Custo estimado do projeto</td><td>R$ 909</td></tr></tfoot></table></div><p class="cost-note">Preços de referência 2026 (sem mão de obra). Some 10% de reserva ao orçar: o total com reserva é <strong>R$ 1.000</strong>.</p></div><div class="steps-block"><h4>Passos da obra</h4><ol class="mini-steps"><li>Marque o abrigo de 2,00 × 3,00 m e monte a base</li><li>Levante a estrutura de paletes e caibros</li><li>Instale os 3 ninhos, os poleiros e a porta</li><li>Cubra com fibrocimento, com caimento</li><li>Cerque o piquete de 4 × 3 m e pendure comedouro e bebedouro</li></ol></div><p class="erro"><strong>Erro a evitar:</strong> Comedouro no chão: a galinha cisca a ração para fora e suja a água — pendure tudo na altura do peito das aves.</p></article></div>
+<div class="tab-panel" id="tab-p04" role="tabpanel"><article class="proj"><div class="proj-head" style="background:#2e4a1e"><span class="proj-num">PROJETO 04</span><h3>Galinheiro Simples e Barato para 15 Galinhas</h3></div><div class="proj-media"><figure><img src="assets/img-04.webp" alt="Galinheiro grande e simples de paletes com telha de fibrocimento, janelas de tela dos dois lados, piquete comprido e 15 galinhas no quintal" width="1600" height="1600" loading="lazy" / decoding="async"><figcaption>Vista realista</figcaption></figure><figure class="plan-fig"><svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Simples e Barato para 15 Galinhas: planta baixa do abrigo, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
 <rect width="400" height="300" fill="#f8f3df"/>
 <rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
 <text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
@@ -903,486 +882,9 @@
 <text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Abrigo de paletes</text>
 <text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Piquete de tela 5 × 3 m</text>
 <text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Ventilação cruzada</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>15 galinhas</dd></div>
-    <div><dt>Abrigo</dt><dd>3,00 × 2,50 m</dd></div>
-    <div><dt>Área do abrigo</dt><dd>7,5 m²</dd></div>
-    <div><dt>Piquete</dt><dd>5,00 × 3,00 m de tela</dd></div>
-    <div><dt>Ninhos</dt><dd>4 de 30 × 30 cm</dd></div>
-    <div><dt>Poleiros</dt><dd>Em 2 alturas</dd></div>
-    <div><dt>Ventilação</dt><dd>Cruzada — telas nos dois lados</dd></div>
-    <div><dt>Altura</dt><dd>2,00 m</dd></div>
-    <div><dt>Telhado</dt><dd>Fibrocimento</dd></div>
-    <div><dt>Estrutura</dt><dd>Paletes e madeira reaproveitada</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil / Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>Paletes, caibros e madeira reaproveitada</li><li>Tela galvanizada para o piquete 5 × 3 m e as janelas</li><li>Telhas de fibrocimento</li><li>4 caixas de ninho de 30 × 30 cm</li><li>Poleiros em 2 alturas</li><li>2 comedouros e 2 bebedouros suspensos</li><li>Parafusos, dobradiças e trinco</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Marque o abrigo de 3,00 × 2,50 m e monte a base</li><li>Levante a estrutura deixando as aberturas de ventilação</li><li>Instale os 4 ninhos e os poleiros em 2 alturas</li><li>Cubra com fibrocimento, com caimento</li><li>Cerque o piquete de 5 × 3 m e pendure comedouros e bebedouros</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Fechar as laterais sem janela de tela: sem ventilação cruzada, o calor e a amônia derrubam a postura em poucas semanas.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#2e4a1e">
-    <span class="proj-num">01</span>
-    <h3>Galinheiro Compacto Elevado</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-05.webp" alt="Galinheiro compacto de madeira elevado com rampa, no quintal ao pôr do sol" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Compacto Elevado: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">1,80 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">1,20 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">1,70 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>6 aves</dd></div>
-    <div><dt>Medidas</dt><dd>1,80 × 1,20 m</dd></div>
-    <div><dt>Altura</dt><dd>1,70 m</dd></div>
-    <div><dt>Telhado</dt><dd>Duas águas · telha de madeira</dd></div>
-    <div><dt>Base</dt><dd>Elevada a 0,40 m</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
-    <div><dt>Tempo de obra</dt><dd>1 fim de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>8 tábuas de pinus 2,5 × 20 cm × 3 m</li><li>6 caibros 5 × 5 cm × 3 m</li><li>2 m² de tela soldada malha 25 mm</li><li>6 telhas de madeira ou ondulada leve</li><li>Parafusos, dobradiças e trinco</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Monte a base elevada</li><li>Feche as laterais de tábua</li><li>Instale porta e tela</li><li>Cubra o telhado</li><li>Poleiro e ninho por dentro</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Elevar menos de 30 cm: vira esconderijo de rato e foco de umidade embaixo do galinheiro.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#6d4520">
-    <span class="proj-num">02</span>
-    <h3>Galinheiro com Viveiro Acoplado</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-06.webp" alt="Galinheiro de madeira com viveiro de tela acoplado cheio de galinhas" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro com Viveiro Acoplado: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">4,20 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">2,00 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">1,90 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>12 aves</dd></div>
-    <div><dt>Medidas</dt><dd>4,20 × 2,00 m</dd></div>
-    <div><dt>Altura</dt><dd>1,90 m</dd></div>
-    <div><dt>Telhado</dt><dd>Duas águas · telha de barro</dd></div>
-    <div><dt>Base</dt><dd>Elevada a 0,30 m</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil / Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>14 tábuas de pinus 2,5 × 20 cm × 3 m</li><li>10 caibros 5 × 5 cm × 3 m</li><li>8 m² de tela soldada malha 25 mm</li><li>10 telhas de barro ou fibrocimento</li><li>Parafusos, dobradiças e 2 trincos</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Base e estrutura do galinheiro</li><li>Laterais e porta de tela</li><li>Estrutura do viveiro acoplado</li><li>Telhado e rampa de acesso</li><li>Ninhos, poleiro e comedouro</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Viveiro sem tela no teto: gavião e gato entram por cima, não pela lateral.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#8a3b26">
-    <span class="proj-num">03</span>
-    <h3>Galinheiro Triangular A-Frame</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-07.webp" alt="Galinheiro triangular de madeira em formato A sobre a grama" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Triangular A-Frame: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">2,40 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">1,50 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">1,80 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>8 aves</dd></div>
-    <div><dt>Medidas</dt><dd>2,40 × 1,50 m</dd></div>
-    <div><dt>Altura</dt><dd>1,80 m</dd></div>
-    <div><dt>Telhado</dt><dd>O próprio corpo · duas águas até o chão</dd></div>
-    <div><dt>Base</dt><dd>Direto no solo, com trava lateral</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
-    <div><dt>Tempo de obra</dt><dd>1 fim de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>12 tábuas de pinus 2,5 × 15 cm × 3 m</li><li>4 caibros 5 × 5 cm × 3 m</li><li>2 m² de tela soldada malha 25 mm</li><li>Cumeeira e parafusos para telhado</li><li>1 dobradiça e 1 trinco</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Corte as duas águas no mesmo ângulo</li><li>Una as laterais na cumeeira</li><li>Feche o fundo e a portinhola</li><li>Tela na frente e ventilação no topo</li><li>Ninho removível no interior</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Fechar o topo por completo: sem respiro na cumeeira, o calor sobe e fica preso.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#274d4a">
-    <span class="proj-num">04</span>
-    <h3>Galinheiro de Paletes Reaproveitados</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-08.webp" alt="Galinheiro rústico feito de paletes reaproveitados com telhado de zinco" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro de Paletes Reaproveitados: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">2,20 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">1,80 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">1,80 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>10 aves</dd></div>
-    <div><dt>Medidas</dt><dd>2,20 × 1,80 m</dd></div>
-    <div><dt>Altura</dt><dd>1,80 m</dd></div>
-    <div><dt>Telhado</dt><dd>Uma água · zinco reaproveitado</dd></div>
-    <div><dt>Base</dt><dd>Paletes nivelados no solo</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
-    <div><dt>Tempo de obra</dt><dd>1 a 2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>8 a 10 paletes em bom estado</li><li>4 caibros 5 × 5 cm × 3 m</li><li>3 m² de tela soldada malha 25 mm</li><li>2 chapas de zinco reaproveitado</li><li>Pregos, parafusos e dobradiças usadas</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Selecione e desmonte os paletes</li><li>Nivele a base e monte as paredes</li><li>Reforce os cantos com caibros</li><li>Telhado de zinco com caimento</li><li>Tela nas aberturas e porta</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Usar palete tratado com químico ou apodrecido: confira a procedência e troque qualquer ripa mole.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#2e4a1e">
-    <span class="proj-num">05</span>
-    <h3>Galinheiro com Ninhos Externos</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-09.webp" alt="Galinheiro elevado com caixas de ninho externas e galinhas embaixo" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro com Ninhos Externos: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">3,00 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">2,40 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">2,10 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>20 aves</dd></div>
-    <div><dt>Medidas</dt><dd>3,00 × 2,40 m</dd></div>
-    <div><dt>Altura</dt><dd>2,10 m</dd></div>
-    <div><dt>Telhado</dt><dd>Uma água · telha metálica</dd></div>
-    <div><dt>Base</dt><dd>Elevada a 0,50 m</dd></div>
-    <div><dt>Dificuldade</dt><dd>Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>20 tábuas de pinus 2,5 × 20 cm × 3 m</li><li>12 caibros 5 × 7 cm × 3 m</li><li>6 m² de tela soldada malha 25 mm</li><li>5 telhas metálicas de 2,44 m</li><li>6 caixas de ninho com tampa externa</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Base elevada reforçada</li><li>Estrutura e laterais</li><li>Caixas de ninho com acesso externo</li><li>Telhado de uma água</li><li>Poleiros em dois níveis</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Ninho sem tampa externa: você vai entrar no galinheiro todo dia e estressar as poedeiras.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#6d4520">
-    <span class="proj-num">06</span>
-    <h3>Galinheiro Grande com Viveiro Cercado</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-10.webp" alt="Galinheiro grande de madeira com viveiro cercado e muitas galinhas no sítio" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Grande com Viveiro Cercado: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">6,00 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">3,00 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">2,40 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>40 aves</dd></div>
-    <div><dt>Medidas</dt><dd>6,00 × 3,00 m</dd></div>
-    <div><dt>Altura</dt><dd>2,40 m</dd></div>
-    <div><dt>Telhado</dt><dd>Duas águas · telha metálica</dd></div>
-    <div><dt>Base</dt><dd>Alvenaria baixa + madeira</dd></div>
-    <div><dt>Dificuldade</dt><dd>Médio / Avançado</dd></div>
-    <div><dt>Tempo de obra</dt><dd>3 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>36 tábuas de pinus 2,5 × 20 cm × 3 m</li><li>20 caibros 5 × 7 cm × 3 m</li><li>24 m² de tela soldada malha 25 mm</li><li>10 telhas metálicas de 2,44 m</li><li>Blocos, cimento e areia para a base</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Base de alvenaria nivelada</li><li>Estrutura principal e divisórias</li><li>Viveiro cercado com portão</li><li>Telhado em duas águas</li><li>Ninhos, poleiros e bebedouros</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Subdimensionar o viveiro: com 40 aves, pouco espaço vira briga, bicada e queda de postura.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#8a3b26">
-    <span class="proj-num">07</span>
-    <h3>Viveiro Alto com Poleiros</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-11.webp" alt="Viveiro alto de tela com poleiros e galinhas empoleiradas na sombra da árvore" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Viveiro Alto com Poleiros: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
+</svg><figcaption>Planta técnica</figcaption></figure></div><dl class="ficha"><div><dt>Capacidade</dt><dd>15 galinhas</dd></div><div><dt>Abrigo</dt><dd>3,00 × 2,50 m</dd></div><div><dt>Piquete</dt><dd>5,00 × 3,00 m</dd></div><div><dt>Altura</dt><dd>2,00 m</dd></div><div><dt>Dificuldade</dt><dd>Fácil / médio</dd></div><div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div><div><dt>Base</dt><dd>Paletes nivelados no solo</dd></div><div><dt>Telhado</dt><dd>Fibrocimento</dd></div><div class="cost-row"><dt>Custo estimado</dt><dd>R$ 1.035 <span>(+10% reserva: R$ 1.138)</span></dd></div></dl><div class="mat-block"><h4>Lista de material e custo</h4><div class="table-scroll"><table class="cost-table"><thead><tr><th>Material</th><th>Qtd.</th><th>Total</th></tr></thead><tbody><tr><td>Pallet HT em bom estado</td><td>21</td><td>R$ 252</td></tr><tr><td>Caibro 5 x 5 cm x 3,00 m</td><td>8</td><td>R$ 144</td></tr><tr><td>Tela soldada malha 25 mm</td><td>20</td><td>R$ 248</td></tr><tr><td>Telha de fibrocimento 2,44 x 1,10 m</td><td>5</td><td>R$ 160</td></tr><tr><td>Tábua pinus 2,5 x 15 cm x 3,00 m (ninhos)</td><td>6</td><td>R$ 108</td></tr><tr><td>Vara de poleiro 3,00 m</td><td>2</td><td>R$ 30</td></tr><tr><td>Kit parafusos e pregos</td><td>1 kit</td><td>R$ 65</td></tr><tr><td>Dobradiça</td><td>2</td><td>R$ 16</td></tr><tr><td>Trinco</td><td>1</td><td>R$ 12</td></tr></tbody><tfoot><tr><td colspan="2">Custo estimado do projeto</td><td>R$ 1.035</td></tr></tfoot></table></div><p class="cost-note">Preços de referência 2026 (sem mão de obra). Some 10% de reserva ao orçar: o total com reserva é <strong>R$ 1.138</strong>.</p></div><div class="steps-block"><h4>Passos da obra</h4><ol class="mini-steps"><li>Marque o abrigo de 3,00 × 2,50 m e monte a base</li><li>Levante a estrutura deixando as aberturas de ventilação</li><li>Instale os 4 ninhos e os poleiros em 2 alturas</li><li>Cubra com fibrocimento, com caimento</li><li>Cerque o piquete de 5 × 3 m e pendure comedouros e bebedouros</li></ol></div><p class="erro"><strong>Erro a evitar:</strong> Fechar as laterais sem janela de tela: sem ventilação cruzada, o calor e a amônia derrubam a postura em poucas semanas.</p></article></div>
+<div class="tab-panel" id="tab-p29" role="tabpanel"><article class="proj"><div class="proj-head" style="background:#2e4a1e"><span class="proj-num">PROJETO 29</span><h3>Galinheiro para 30 Galinhas com Viveiro Duplo</h3><span class="destaque-tag">O maior desta aba</span></div><div class="proj-media sheet-only"><figure><img src="assets/folha-projeto-29.webp" alt="Folha técnica real do Projeto 29: galinheiro para 30 galinhas com viveiro duplo, planta medida, lista de material e passo a passo" width="1654" height="2339" loading="lazy" decoding="async"><figcaption>Folha técnica real do projeto</figcaption></figure></div><dl class="ficha"><div><dt>Capacidade</dt><dd>30 galinhas</dd></div><div><dt>Abrigo</dt><dd>4,00 × 3,00 m</dd></div><div><dt>Viveiro</dt><dd>6,00 × 3,00 m (duplo)</dd></div><div><dt>Altura</dt><dd>2,30 m</dd></div><div><dt>Dificuldade</dt><dd>Médio / avançado</dd></div><div><dt>Tempo de obra</dt><dd>3 fins de semana</dd></div><div><dt>Base</dt><dd>Alvenaria baixa + madeira</dd></div><div><dt>Telhado</dt><dd>Metálica</dd></div><div class="cost-row"><dt>Custo estimado</dt><dd>R$ 3.040 <span>(+10% reserva: R$ 3.344)</span></dd></div></dl><div class="mat-block"><h4>Lista de material e custo</h4><div class="table-scroll"><table class="cost-table"><thead><tr><th>Material</th><th>Qtd.</th><th>Total</th></tr></thead><tbody><tr><td>Caibro 5 x 7 cm x 3,00 m</td><td>9</td><td>R$ 216</td></tr><tr><td>Tábua pinus 2,5 x 20 cm x 3,00 m</td><td>50</td><td>R$ 1.100</td></tr><tr><td>Mourão de eucalipto tratado 2,20 m</td><td>8</td><td>R$ 224</td></tr><tr><td>Tela soldada malha 25 mm</td><td>40</td><td>R$ 496</td></tr><tr><td>Telha metálica 2,44 m</td><td>7</td><td>R$ 385</td></tr><tr><td>Tábua pinus 2,5 x 15 cm x 3,00 m (ninhos)</td><td>12</td><td>R$ 216</td></tr><tr><td>Vara de poleiro 3,00 m</td><td>3</td><td>R$ 45</td></tr><tr><td>Kit parafusos e pregos</td><td>1 kit</td><td>R$ 85</td></tr><tr><td>Dobradiça</td><td>2</td><td>R$ 16</td></tr><tr><td>Trinco</td><td>1</td><td>R$ 12</td></tr><tr><td>Trinco duplo (portão do viveiro)</td><td>1</td><td>R$ 22</td></tr><tr><td>Tela soldada malha 25 mm (piquetes extras)</td><td>18</td><td>R$ 223</td></tr></tbody><tfoot><tr><td colspan="2">Custo estimado do projeto</td><td>R$ 3.040</td></tr></tfoot></table></div><p class="cost-note">Preços de referência 2026 (sem mão de obra). Some 10% de reserva ao orçar: o total com reserva é <strong>R$ 3.344</strong>.</p></div><div class="steps-block"><h4>Passos da obra</h4><ol class="mini-steps"><li>Marque o abrigo (4,00 × 3,00 m) e nivele o chão com brita.</li><li>Levante as paredes com caibros e tábuas de pinus, sem fresta maior que 0,025 m.</li><li>Telhado metálico com 0,30 m de beiral, telhas de baixo para cima.</li><li>Viveiro duplo (6,00 × 3,00 m) com tela enterrada 0,30 m e porta entre os piquetes.</li><li>Ninhos, poleiro a 0,50 m, porta com trinco de 2 movimentos e revisão final.</li></ol></div><p class="erro"><strong>Erro a evitar:</strong> Não descansar o piquete: o viveiro é duplo justamente para usar um lado por 15 dias e deixar o outro descansar — sem rodízio, o chão vira lama e a doença chega. <em>(aviso derivado do passo a passo do próprio projeto 29)</em></p></article></div>
+<div class="tab-panel" id="tab-p11" role="tabpanel"><article class="proj"><div class="proj-head" style="background:#2e4a1e"><span class="proj-num">PROJETO 11</span><h3>Viveiro Alto com Poleiros</h3></div><div class="proj-media"><figure><img src="assets/img-11.webp" alt="Viveiro alto de tela com poleiros e galinhas empoleiradas na sombra da árvore" width="762" height="762" loading="lazy" / decoding="async"><figcaption>Vista realista</figcaption></figure><figure class="plan-fig"><svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Viveiro Alto com Poleiros: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
 <rect width="400" height="300" fill="#f8f3df"/>
 <rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
 <text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
@@ -1419,371 +921,204 @@
 <text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
 <text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
 <text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>30 aves</dd></div>
-    <div><dt>Medidas</dt><dd>4,00 × 3,00 m</dd></div>
-    <div><dt>Altura</dt><dd>2,60 m</dd></div>
-    <div><dt>Telhado</dt><dd>Uma água · tela + lona de sombra</dd></div>
-    <div><dt>Base</dt><dd>Solo, com tela enterrada 30 cm</dd></div>
-    <div><dt>Dificuldade</dt><dd>Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>16 mourões ou caibros 5 × 7 cm</li><li>30 m² de tela soldada malha 25 mm</li><li>Lona de sombreamento 50%</li><li>8 varas de poleiro de 3 m</li><li>Portão de tela com trinco duplo</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Marque e cave os mourões</li><li>Enterre a tela contra predadores</li><li>Suba a estrutura e a cobertura</li><li>Instale os poleiros em escada</li><li>Portão e área de sombra</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Não enterrar a tela: cachorro e gambá cavam por baixo em uma noite.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#274d4a">
-    <span class="proj-num">08</span>
-    <h3>Galinheiro Móvel com Rodas</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-12.webp" alt="Galinheiro móvel de madeira com rodas sobre a grama verde" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Móvel com Rodas: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">3,00 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">1,60 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">1,70 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>15 aves</dd></div>
-    <div><dt>Medidas</dt><dd>3,00 × 1,60 m</dd></div>
-    <div><dt>Altura</dt><dd>1,70 m</dd></div>
-    <div><dt>Telhado</dt><dd>Uma água · telha leve</dd></div>
-    <div><dt>Base</dt><dd>Chassi de madeira com 2 rodas</dd></div>
-    <div><dt>Dificuldade</dt><dd>Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>16 tábuas de pinus 2,5 × 15 cm × 3 m</li><li>8 caibros 5 × 5 cm × 3 m</li><li>7 m² de tela soldada malha 25 mm</li><li>2 rodas de carrinho com eixo</li><li>Alça de arraste e travas</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Monte o chassi e o eixo das rodas</li><li>Estrutura leve das laterais</li><li>Tela em volta e no piso elevado</li><li>Telhado leve de uma água</li><li>Ninho externo e alça de arraste</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Estrutura pesada demais: se duas pessoas não movem com folga, ele nunca sai do lugar.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#2e4a1e">
-    <span class="proj-num">09</span>
-    <h3>Galinheiro Clássico do Quintal</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-13.webp" alt="Galinheiro clássico de madeira com viveiro integrado, galinhas soltas e a planta sobre a mesa" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Clássico do Quintal: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">3,60 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">2,60 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">2,20 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>24 aves</dd></div>
-    <div><dt>Medidas</dt><dd>3,60 × 2,60 m</dd></div>
-    <div><dt>Altura</dt><dd>2,20 m</dd></div>
-    <div><dt>Telhado</dt><dd>Duas águas · claraboia de tela</dd></div>
-    <div><dt>Base</dt><dd>Elevada a 0,35 m</dd></div>
-    <div><dt>Dificuldade</dt><dd>Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 a 3 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>26 tábuas de pinus 2,5 × 20 cm × 3 m</li><li>14 caibros 5 × 7 cm × 3 m</li><li>12 m² de tela soldada malha 25 mm</li><li>8 telhas de fibrocimento ou barro</li><li>Rampa, dobradiças e trincos reforçados</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Base elevada e estrutura</li><li>Laterais com área de tela</li><li>Porta dupla e rampa</li><li>Telhado com claraboia de tela</li><li>Ninhos, poleiros e acabamento</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Claraboia sem tela fina: entra morcego e passarinho, que trazem piolho para o plantel.</p>
-</article>
-<article class="proj">
-  <div class="proj-head" style="background:#6d4520">
-    <span class="proj-num">10</span>
-    <h3>Galinheiro Sombreado com Viveiro</h3>
-  </div>
-  <div class="proj-media">
-    <figure>
-      <img src="assets/img-14.webp" alt="Galinheiro de madeira sombreado no jardim, com galinhas soltas ao redor" width="762" height="762" loading="lazy" / decoding="async">
-      <figcaption>Vista realista</figcaption>
-    </figure>
-    <figure class="plan-fig">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Sombreado com Viveiro: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">4,50 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">2,20 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">2,00 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
-</svg>
-      <figcaption>Planta técnica</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Capacidade</dt><dd>18 aves</dd></div>
-    <div><dt>Medidas</dt><dd>4,50 × 2,20 m</dd></div>
-    <div><dt>Altura</dt><dd>2,00 m</dd></div>
-    <div><dt>Telhado</dt><dd>Duas águas · telha de barro</dd></div>
-    <div><dt>Base</dt><dd>Elevada a 0,40 m</dd></div>
-    <div><dt>Dificuldade</dt><dd>Fácil / Médio</dd></div>
-    <div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div>
-  </dl>
-  <div class="proj-cols">
-    <div>
-      <h4>Lista de material</h4>
-      <ul class="mini-list"><li>18 tábuas de pinus 2,5 × 20 cm × 3 m</li><li>10 caibros 5 × 5 cm × 3 m</li><li>10 m² de tela soldada malha 25 mm</li><li>9 telhas de barro ou fibrocimento</li><li>Parafusos, dobradiças e trinco</li></ul>
-    </div>
-    <div>
-      <h4>Passos da obra</h4>
-      <ol class="mini-steps"><li>Escolha o ponto de sombra do quintal</li><li>Base elevada e estrutura</li><li>Laterais e viveiro lateral</li><li>Telhado em duas águas</li><li>Ninhos e poleiro interno</li></ol>
-    </div>
-  </div>
-  <p class="erro"><strong>Erro a evitar:</strong> Construir encostado no muro: sem circulação de ar atrás, o fundo apodrece em um ano.</p>
-</article>
-            </div>
-          </div>
-          <div class="car-ui">
-            <button class="car-arrow car-prev" type="button" aria-label="Projeto anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
-            <div class="car-dots"></div>
-            <button class="car-arrow car-next" type="button" aria-label="Próximo projeto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></button>
-          </div>
-        </div>
-        <p class="gallery-note">14 dos 60 projetos mostrados · cada projeto vem com sua vista realista e sua planta técnica</p>
-        <a class="btn" href="#oferta">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
-          Quero todos os 60 projetos
-        </a>
-        <div class="push-block">
-          <h3>Já escolheu o seu? <span class="amber">Então mãos à obra.</span></h3>
-          <p>Os 60 projetos completos + os 5 bônus, em PDF, com acesso imediato.</p>
-          <p class="pb-price">De <s>R$ 97</s> por apenas <strong>R$ 27</strong></p>
-          <a class="btn" href="#oferta">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-            Quero acessar agora
-          </a>
-          <p style="margin-top:0.85rem;font-size:0.9rem;">Pagamento único · Garantia de 7 dias</p>
-        </div>
+</svg><figcaption>Planta técnica</figcaption></figure></div><dl class="ficha"><div><dt>Capacidade</dt><dd>30 aves</dd></div><div><dt>Viveiro</dt><dd>4,00 × 3,00 m</dd></div><div><dt>Altura</dt><dd>2,60 m</dd></div><div><dt>Dificuldade</dt><dd>Médio</dd></div><div><dt>Tempo de obra</dt><dd>2 fins de semana</dd></div><div><dt>Base</dt><dd>Solo, com tela enterrada 0,30 m</dd></div><div><dt>Telhado</dt><dd>Tela + sombrite 50%</dd></div><div class="cost-row"><dt>Custo estimado</dt><dd>R$ 2.372 <span>(+10% reserva: R$ 2.609)</span></dd></div></dl><div class="mat-block"><h4>Lista de material e custo</h4><div class="table-scroll"><table class="cost-table"><thead><tr><th>Material</th><th>Qtd.</th><th>Total</th></tr></thead><tbody><tr><td>Caibro 5 x 7 cm x 3,00 m</td><td>16</td><td>R$ 384</td></tr><tr><td>Tábua pinus 2,5 x 20 cm x 3,00 m</td><td>50</td><td>R$ 1.100</td></tr><tr><td>Tela soldada malha 25 mm</td><td>30</td><td>R$ 372</td></tr><tr><td>Sombrite 50% (cobertura)</td><td>15</td><td>R$ 120</td></tr><tr><td>Tábua pinus 2,5 x 15 cm x 3,00 m (ninhos)</td><td>12</td><td>R$ 216</td></tr><tr><td>Vara de poleiro 3,00 m</td><td>3</td><td>R$ 45</td></tr><tr><td>Kit parafusos e pregos</td><td>1 kit</td><td>R$ 85</td></tr><tr><td>Dobradiça</td><td>2</td><td>R$ 16</td></tr><tr><td>Trinco</td><td>1</td><td>R$ 12</td></tr><tr><td>Trinco duplo (portão do viveiro)</td><td>1</td><td>R$ 22</td></tr></tbody><tfoot><tr><td colspan="2">Custo estimado do projeto</td><td>R$ 2.372</td></tr></tfoot></table></div><p class="cost-note">Preços de referência 2026 (sem mão de obra). Some 10% de reserva ao orçar: o total com reserva é <strong>R$ 2.609</strong>.</p></div><div class="steps-block"><h4>Passos da obra</h4><ol class="mini-steps"><li>Marque e cave os mourões</li><li>Enterre a tela contra predadores</li><li>Suba a estrutura e a cobertura</li><li>Instale os poleiros em escada</li><li>Portão e área de sombra</li></ol></div><p class="erro"><strong>Erro a evitar:</strong> Não enterrar a tela: cachorro e gambá cavam por baixo em uma noite.</p></article></div>
+        <p class="tab-note">Os projetos 01 a 04 são <strong>os mais simples e baratos do Brasil</strong> — palete, tela e fibrocimento, prontos num fim de semana. Comece por eles.</p>
+        <div class="cta-center"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
       </div>
     </section>
-
-    <!-- ============ 4 · UM PROJETO, UMA FOLHA ============ -->
+    <!-- ============ 4 · AMOSTRA ============ -->
     <section class="light">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">O que tem em cada projeto</span>
-          <h2 class="sec-title">Um Projeto, Uma Folha: <span class="amber">Tudo o que Você Precisa para Começar</span></h2>
-          <p class="sec-lead">Cada projeto segue a mesma estrutura, então você sempre encontra a medida, o material ou o passo onde espera encontrar.</p>
+          <span class="kicker">Antes de comprar</span>
+          <h2 class="sec-title">Veja uma folha inteira <span class="amber">antes de comprar.</span></h2>
+          <p class="sec-lead">Esta é a folha real do Projeto 01 — Galinheiro Simples e Barato para 3 Galinhas, do jeito que chega no seu e-mail. Toque na imagem para ampliar e ler cada detalhe.</p>
         </div>
-        <div class="sheet-row">
-          <div class="sheets">
-            <figure class="sheet-card">
-              <div class="sheet">
-                <div class="sheet-head" style="background:#2e4a1e">09 · Galinheiro Clássico do Quintal</div>
-                <img src="assets/img-13.webp" alt="Galinheiro clássico de madeira construído no quintal, com galinhas soltas e a planta sobre a mesa" width="1920" height="870" loading="lazy" / decoding="async">
-                <div class="sheet-body"><b>Ficha:</b> 24 aves · 3,60 × 2,60 m · altura 2,20 m · duas águas · base elevada · <b>Lista de material</b> completa na mesma folha.</div>
-              </div>
-              <figcaption>Folha 1 · A obra + material</figcaption>
-            </figure>
-            <figure class="sheet-card">
-              <div class="sheet">
-                <div class="sheet-head" style="background:#6d4520">09 · Galinheiro Clássico: Planta Técnica</div>
-                <svg viewBox="0 0 400 300" role="img" aria-label="Planta técnica do projeto Galinheiro Clássico do Quintal: planta baixa, elevação frontal, corte e passos" xmlns="http://www.w3.org/2000/svg">
+        <div class="sample-frame" id="sampleFrame" role="button" tabindex="0" aria-label="Ampliar a folha do Projeto 01">
+          <img src="assets/folha-projeto-01.webp" alt="Folha real do Projeto 01: Galinheiro Simples e Barato para 3 Galinhas, com planta medida, lista de material com custo e passo a passo" width="1654" height="2339" loading="lazy" decoding="async">
+          <span class="pin" style="left:30%;top:17.5%">1</span>
+          <span class="pin" style="left:72%;top:17.5%">2</span>
+          <span class="pin" style="left:20%;top:21%">3</span>
+          <span class="pin" style="left:27%;top:23.5%">4</span>
+          <span class="pin" style="left:50%;top:35%">5</span>
+          <span class="pin" style="left:50%;top:50%">6</span>
+        </div>
+        <p class="zoom-hint">Toque na folha para ampliar 🔍</p>
+        <ol class="pin-legend">
+          <li><b>1</b><span><strong>Planta baixa com medidas</strong> — abrigo 1,50 × 1,20 m, viveiro 3,00 × 3,00 m, comprimento total 4,50 m.</span></li>
+          <li><b>2</b><span><strong>Vista frontal e altura</strong> — 1,70 m de altura, telhado de fibrocimento.</span></li>
+          <li><b>3</b><span><strong>Ninhos 30 × 30 cm</strong> — o tamanho certo da caixa de ninho, marcado na planta.</span></li>
+          <li><b>4</b><span><strong>Poleiro</strong> — a 0,50 m do chão, na parede oposta aos ninhos.</span></li>
+          <li><b>5</b><span><strong>Lista de material com custo</strong> — cada item com quantidade, preço e total: R$ 602.</span></li>
+          <li><b>6</b><span><strong>Passo a passo</strong> — 16 passos na ordem, da marcação do terreno à revisão final.</span></li>
+        </ol>
+        <p class="ident-close" style="margin-top:1.6rem">Cada um dos 60 projetos segue <strong>a mesma folha</strong>: planta, lista, custo e passo a passo — <strong>1 folha por projeto</strong>, pronta para imprimir.</p>
+        <div style="text-align:center;margin-top:1.4rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
+      </div>
+    </section>
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Folha do Projeto 01 ampliada">
+      <button class="lb-close" type="button" id="lbClose" aria-label="Fechar">✕</button>
+      <div class="lb-scroll"><img src="assets/folha-projeto-01.webp" alt="Folha real do Projeto 01 ampliada"></div>
+      <span class="lb-cap">Projeto 01 · Toque e arraste para ler · ✕ para fechar</span>
+    </div>
+
+    <!-- ============ 5 · PROTEÇÃO CONTRA BICHO ============ -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Fechado contra bicho</span>
+          <h2 class="sec-title">Gambá, cachorro e teiú <span class="amber">não entram pela porta.</span></h2>
+          <p class="sec-lead">A proteção já nasce no desenho do projeto — não é improviso depois da obra pronta.</p>
+        </div>
+        <div class="tech-grid">
+          <article class="tech-card">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Desenho técnico: tela enterrada 30 centímetros com saia para fora" xmlns="http://www.w3.org/2000/svg">
 <rect width="400" height="300" fill="#f8f3df"/>
-<rect x="6" y="6" width="388" height="288" fill="none" stroke="#8a7a52" stroke-width="1.5"/>
-<text x="22" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">PLANTA BAIXA</text>
-<rect x="34" y="44" width="150" height="104" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="34" y="44" width="150" height="26" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="40" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="72" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<rect x="104" y="49" width="26" height="16" fill="none" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="60" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26">NINHOS</text>
-<line x1="52" y1="96" x2="166" y2="96" stroke="#8a7a52" stroke-width="2"/>
-<text x="109" y="90" font-family="Archivo, sans-serif" font-size="7.5" fill="#5d4c26" text-anchor="middle">POLEIRO</text>
-<path d="M 150 148 A 34 34 0 0 1 184 114" fill="none" stroke="#b3402e" stroke-width="1.4"/>
-<rect x="150" y="140" width="34" height="8" fill="#cbbd92" stroke="#4a3f22" stroke-width="1.2"/>
-<text x="109" y="128" font-family="Archivo, sans-serif" font-size="8" fill="#5d4c26" text-anchor="middle">ÁREA DE DORMIR</text>
-<line x1="34" y1="162" x2="184" y2="162" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M34 158 v8 M184 158 v8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="109" y="176" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="middle">3,60 m</text>
-<line x1="196" y1="44" x2="196" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M192 44 h8 M192 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="204" y="100" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e">2,60 m</text>
-<text x="248" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">ELEVAÇÃO FRONTAL</text>
-<polygon points="248,84 316,48 384,84" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
-<rect x="262" y="84" width="108" height="64" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
-<rect x="300" y="104" width="32" height="44" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.5"/>
-<line x1="262" y1="116" x2="370" y2="116" stroke="#8a7a52" stroke-width="1.4"/>
-<line x1="392" y1="48" x2="392" y2="148" stroke="#b3402e" stroke-width="1.2"/>
-<path d="M388 48 h8 M388 148 h8" stroke="#b3402e" stroke-width="1.2"/>
-<text x="384" y="42" font-family="Archivo, sans-serif" font-size="9.5" font-weight="700" fill="#b3402e" text-anchor="end">2,20 m</text>
-<line x1="22" y1="196" x2="378" y2="196" stroke="#ddd0ab" stroke-width="1.2"/>
-<text x="22" y="216" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">CORTE E PASSOS</text>
-<path d="M22 236 h110 M22 254 h150 M22 272 h90" stroke="#8a7a52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<path d="M212 226 l14 20 h-28 z" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<path d="M206 254 h52 M212 254 v14 h40 v-14" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
-<text x="286" y="240" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">1 · Base e estrutura</text>
-<text x="286" y="256" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">2 · Laterais, tela e porta</text>
-<text x="286" y="272" font-family="Archivo, sans-serif" font-size="8.5" fill="#5d4c26">3 · Telhado, ninho e poleiro</text>
+<rect x="0" y="118" width="400" height="182" fill="#e6d9b8"/>
+<rect x="0" y="112" width="400" height="6" fill="#7a9b4f"/>
+<path d="M20 112 q6 -14 12 0 M52 112 q6 -14 12 0 M340 112 q6 -14 12 0 M372 112 q6 -14 12 0" fill="none" stroke="#5d7a35" stroke-width="2"/>
+<text x="20" y="40" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">SUPERFÍCIE</text>
+<text x="20" y="280" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">SOLO</text>
+<line x1="200" y1="60" x2="200" y2="118" stroke="#4a3f22" stroke-width="2"/>
+<line x1="196" y1="60" x2="204" y2="60" stroke="#4a3f22" stroke-width="2"/>
+<line x1="200" y1="118" x2="200" y2="210" stroke="#4a3f22" stroke-width="3"/>
+<line x1="200" y1="210" x2="290" y2="210" stroke="#4a3f22" stroke-width="3"/>
+<path d="M188 118 h24 M188 138 h24 M188 158 h24 M188 178 h24 M188 198 h24 M212 210 h66 M228 210 h50" stroke="#8a7a52" stroke-width="1.2"/>
+<line x1="150" y1="118" x2="150" y2="210" stroke="#b3402e" stroke-width="1.4"/>
+<path d="M150 118 l-5 10 M150 118 l5 10 M150 210 l-5 -10 M150 210 l5 -10" stroke="#b3402e" stroke-width="1.4"/>
+<text x="138" y="170" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#b3402e" text-anchor="end">30 cm</text>
+<text x="215" y="100" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#5d4c26">TELA SOLDADA</text>
+<text x="292" y="188" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#5d4c26">SAIA PARA FORA</text>
+<path d="M330 150 q-14 10 -8 26" fill="none" stroke="#b3402e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="352" y="150" font-family="Archivo, sans-serif" font-size="16" font-weight="900" fill="#b3402e">✕</text>
+<text x="330" y="196" font-family="Archivo, sans-serif" font-size="9" font-weight="700" fill="#b3402e" text-anchor="middle">não passa</text>
 </svg>
-                <div class="sheet-body"><b>Planta baixa, elevação e corte</b> medidos em metros, com os passos da obra na ordem certa.</div>
-              </div>
-              <figcaption>Folha 2 · Planta técnica + passos</figcaption>
-            </figure>
-          </div>
-          <ul class="feat-list">
-            <li class="feat">
-              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
-              <div><h3>Vista realista da obra pronta</h3><p>Veja exatamente o que você vai construir, antes de começar.</p></div>
-            </li>
-            <li class="feat">
-              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
-              <div><h3>Ficha completa do projeto</h3><p>Capacidade, medidas, altura, telhado, base, dificuldade e tempo de obra.</p></div>
-            </li>
-            <li class="feat">
-              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg></span>
-              <div><h3>Lista de material</h3><p>Cada peça com tamanho e quantidade, pronta para levar à loja.</p></div>
-            </li>
-            <li class="feat">
-              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21 21 3v18z"/><path d="M7 17h4"/><path d="M17 7v4"/></svg></span>
-              <div><h3>Planta, elevações e corte</h3><p>Medidos em metros e centímetros, com a estrutura indicada.</p></div>
-            </li>
-            <li class="feat">
-              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12a3 3 0 1 0-2.8-4L15 4.9V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-.9L15.3 10.8c.5.3.7.7.7 1.2z"/><path d="m9.6 14.4-5 5a2.1 2.1 0 1 0 3 3l5-5"/></svg></span>
-              <div><h3>Passo a passo na ordem</h3><p>Construa você mesmo ou entregue a folha para um ajudante.</p></div>
-            </li>
-            <li class="feat">
-              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
-              <div><h3>Erros a evitar + dicas</h3><p>Os detalhes que fazem a obra durar, na mesma folha.</p></div>
-            </li>
-          </ul>
+            <div class="tc-body"><h3>Tela enterrada 30 cm</h3><p>O predador cava e encontra tela, não terra solta. A saia para fora trava a escavação.</p></div>
+          </article>
+          <article class="tech-card">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Desenho técnico: viveiro com teto telado" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="300" fill="#f8f3df"/>
+<circle cx="340" cy="46" r="22" fill="#f6a81c"/>
+<path d="M340 12 v-6 M340 86 v-6 M306 46 h-6 M380 46 h-6" stroke="#f6a81c" stroke-width="3"/>
+<text x="20" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">VISTA LATERAL</text>
+<rect x="70" y="70" width="260" height="180" fill="none" stroke="#4a3f22" stroke-width="2.5"/>
+<line x1="70" y1="70" x2="330" y2="70" stroke="#4a3f22" stroke-width="3"/>
+<path d="M70 70 h260 M70 70 l260 0" stroke="#8a7a52" stroke-width="1"/>
+<path d="M100 70 v180 M130 70 v180 M160 70 v180 M190 70 v180 M220 70 v180 M250 70 v180 M280 70 v180 M310 70 v180 M70 100 h260 M70 130 h260 M70 160 h260 M70 190 h260 M70 220 h260" stroke="#8a7a52" stroke-width="1"/>
+<line x1="70" y1="250" x2="330" y2="250" stroke="#4a3f22" stroke-width="2.5"/>
+<rect x="180" y="180" width="40" height="70" fill="#e9dfc2" stroke="#4a3f22" stroke-width="2"/>
+<circle cx="212" cy="216" r="3" fill="#4a3f22"/>
+<ellipse cx="140" cy="228" rx="26" ry="14" fill="#fffdf4" stroke="#4a3f22" stroke-width="2"/>
+<circle cx="128" cy="220" r="6" fill="#fffdf4" stroke="#4a3f22" stroke-width="1.6"/>
+<path d="M118 226 q10 -8 20 0" fill="none" stroke="#4a3f22" stroke-width="1.6"/>
+<text x="200" y="58" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#b3402e" text-anchor="middle">TETO 100% TELADO</text>
+<text x="200" y="282" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#5d4c26" text-anchor="middle">PORTA COM TRINCO DE 2 MOVIMENTOS</text>
+</svg>
+            <div class="tc-body"><h3>Viveiro com teto telado</h3><p>Fechado por cima, sem entrada pelo alto — gavião e coruja ficam do lado de fora.</p></div>
+          </article>
+          <article class="tech-card">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Desenho técnico: base elevada do galinheiro" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="300" fill="#f8f3df"/>
+<rect x="0" y="230" width="400" height="70" fill="#e6d9b8"/>
+<rect x="0" y="224" width="400" height="6" fill="#7a9b4f"/>
+<path d="M20 224 q6 -12 12 0 M360 224 q6 -12 12 0" fill="none" stroke="#5d7a35" stroke-width="2"/>
+<text x="20" y="30" font-family="Archivo, sans-serif" font-size="11" font-weight="800" fill="#5d4c26" letter-spacing="1">VISTA FRONTAL</text>
+<polygon points="90,110 200,60 310,110" fill="#c97a06" stroke="#4a3f22" stroke-width="2"/>
+<rect x="105" y="110" width="190" height="70" fill="#fffdf4" stroke="#4a3f22" stroke-width="2.5"/>
+<rect x="185" y="130" width="30" height="50" fill="#e9dfc2" stroke="#4a3f22" stroke-width="1.6"/>
+<line x1="105" y1="145" x2="295" y2="145" stroke="#8a7a52" stroke-width="1.4"/>
+<rect x="120" y="180" width="16" height="50" fill="#8a7a52" stroke="#4a3f22" stroke-width="1.5"/>
+<rect x="264" y="180" width="16" height="50" fill="#8a7a52" stroke="#4a3f22" stroke-width="1.5"/>
+<line x1="120" y1="230" x2="280" y2="230" stroke="#4a3f22" stroke-width="2"/>
+<line x1="70" y1="180" x2="70" y2="230" stroke="#b3402e" stroke-width="1.4"/>
+<path d="M70 180 l-5 10 M70 180 l5 10 M70 230 l-5 -10 M70 230 l5 -10" stroke="#b3402e" stroke-width="1.4"/>
+<text x="58" y="210" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#b3402e" text-anchor="end">40 cm</text>
+<text x="200" y="100" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#5d4c26" text-anchor="middle">ABRIGO</text>
+<text x="200" y="270" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#5d4c26" text-anchor="middle">CHÃO ÚMIDO · FORA DO ALCANCE</text>
+</svg>
+            <div class="tc-body"><h3>Base elevada</h3><p>O abrigo fica fora do chão úmido, com a base fora do alcance de quem cava por baixo.</p></div>
+          </article>
         </div>
+        <p class="tech-note">Os projetos mandam <strong>enterrar 0,30 m de tela e cobrir o viveiro por cima</strong> — e o Bônus 4 traz o checklist das 5 brechas para conferir antes de soltar as aves.</p>
+        <div style="text-align:center;margin-top:1.6rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meu galinheiro protegido</a></div>
       </div>
     </section>
 
-    <!-- ============ 5 · BÔNUS ============ -->
+    <!-- ============ 6 · QUANTO VAI GASTAR ============ -->
+    <section class="light">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Sem surpresa na loja</span>
+          <h2 class="sec-title">Saiba o que comprar e quanto vai gastar, <span class="amber">antes de ir na loja.</span></h2>
+          <p class="sec-lead">Cada projeto traz a lista de material com o custo. E o Bônus 1 é a planilha para orçar a sua obra — veja um exemplo preenchido:</p>
+        </div>
+        <div class="planilha-wrap">
+          <p style="text-align:center;margin-bottom:0.8rem"><span class="exemplo-tag">Exemplo preenchido · Bônus 1</span></p>
+          <p style="text-align:center;color:var(--muted-dark);font-weight:700;margin-bottom:1rem">Galinheiro 2,00 × 3,00 m para 10 galinhas</p>
+          <div class="table-scroll"><table class="cost-table"><thead><tr><th>Item</th><th>Qtd.</th><th>Total</th></tr></thead><tbody>
+          <tr><td>Mourão</td><td>6</td><td>R$ 168</td></tr><tr><td>Tábua</td><td>18</td><td>R$ 396</td></tr><tr><td>Caibro</td><td>8</td><td>R$ 144</td></tr><tr><td>Telha de barro usada</td><td>120</td><td>R$ 144</td></tr><tr><td>Tela rolo 25 m</td><td>1</td><td>R$ 310</td></tr><tr><td>Parafuso, prego, dobradiça e trinco</td><td>1 kit</td><td>R$ 85</td></tr><tr><td>Brita + areia</td><td>1 lote</td><td>R$ 90</td></tr><tr><td>Comedouro PVC + bebedouro balde</td><td>2</td><td>R$ 76</td></tr>
+          <tr><td>Subtotal</td><td></td><td>R$ 1.413</td></tr>
+          <tr><td>Reserva (10%)</td><td></td><td>R$ 141</td></tr>
+          </tbody><tfoot><tr><td colspan="2">Total do exemplo</td><td>R$ 1.554</td></tr></tfoot></table></div>
+          <p class="cost-note">Este é um <strong>exemplo</strong> de outra configuração (madeira tratada + telha de barro usada) — <strong>não é o custo do Projeto 03</strong>, que é de R$ 909 com paletes e fibrocimento. Cada projeto tem a sua própria lista com o seu custo.</p>
+          <div class="faixas">
+            <div class="faixa"><h3>Econômica</h3><p class="fx-price">R$ 450 – 750</p><p>Para 6 aves, com material reaproveitado</p></div>
+            <div class="faixa"><h3>Intermediária</h3><p class="fx-price">R$ 1.200 – 1.700</p><p>Para 10 aves, estrutura reforçada</p></div>
+            <div class="faixa"><h3>Reforçada</h3><p class="fx-price">R$ 2.800 – 4.200</p><p>Para 20 aves, obra completa</p></div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:1.6rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
+      </div>
+    </section>
+
+    <!-- ============ 7 · OVO DA FAMÍLIA ============ -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Ovo fresco</span>
+          <h2 class="sec-title">Ovo fresco do seu quintal, <span class="amber">e você sabe o que a sua galinha comeu.</span></h2>
+        </div>
+        <div class="egg-honest">
+          <p>Nada de promessa de ovo todo dia: a postura varia com a raça, a idade, a estação e o manejo — e nenhum projeto sério promete número de ovo por ano.</p>
+          <p>O que estes projetos garantem é o ninho do tamanho certo, o poleiro na altura certa e o galinheiro fechado contra bicho. <strong>O resto é cuidado todo dia: ração, água limpa e sombra.</strong></p>
+          <p>O ovo que sai daqui é o que você viu a galinha botar: <strong>fresco, sem conservante</strong>, e você sabe exatamente o que ela comeu e de onde cada ovo veio.</p>
+        </div>
+        <div style="text-align:center;margin-top:1.6rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
+      </div>
+    </section>
+
+    <!-- ============ 8 · OS 4 VOLUMES ============ -->
+    <section class="light">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">A biblioteca completa</span>
+          <h2 class="sec-title">Os 60 projetos em <span class="amber">4 volumes em PDF</span></h2>
+          <p class="sec-lead">Do galinheiro de 3 galinhas ao de 30, com viveiro — organizados para você achar o seu tamanho sem folhear tudo.</p>
+        </div>
+        <div class="phone-row">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <p class="phone-title">60 projetos · 4 volumes</p>
+              <div class="vol-covers">
+                <div class="vol-cover"><span class="vc-num">VOL. 1</span><h3>Galinheiros Pequenos</h3><span class="vc-count" data-vol="pequenos">29<small>PROJETOS</small></span><span class="vc-range">3 a 12 aves</span></div>
+                <div class="vol-cover"><span class="vc-num">VOL. 2</span><h3>Galinheiros Médios</h3><span class="vc-count" data-vol="medios">28<small>PROJETOS</small></span><span class="vc-range">13 a 30 aves</span></div>
+                <div class="vol-cover"><span class="vc-num">VOL. 3</span><h3>Galinheiros Grandes</h3><span class="vc-count" data-vol="grandes">3<small>PROJETOS</small></span><span class="vc-range">31 a 50 aves</span></div>
+                <div class="vol-cover"><span class="vc-num">VOL. 4</span><h3>Viveiros e Cercados</h3><span class="vc-count" data-vol="viveiros">11<small>PROJETOS</small></span><span class="vc-range">viveiros altos e cercados</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="vol-list">
+            <article class="vol"><span class="num">01</span><div><h3>Galinheiros Pequenos</h3><p><b>29 projetos</b> · para 3 a 12 aves, quintais pequenos e primeiros plantéis</p></div></article>
+            <article class="vol"><span class="num">02</span><div><h3>Galinheiros Médios</h3><p><b>28 projetos</b> · para 13 a 30 aves, com viveiro acoplado e ninhos externos</p></div></article>
+            <article class="vol"><span class="num">03</span><div><h3>Galinheiros Grandes</h3><p><b>3 projetos</b> · para 31 a 50 aves, para quem cria no sítio pequeno</p></div></article>
+            <article class="vol"><span class="num">04</span><div><h3>Viveiros e Cercados</h3><p><b>11 projetos</b> · viveiros altos, cercados e áreas de pastejo das aves</p></div></article>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:1.8rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
+      </div>
+    </section>
+
+    <!-- ============ 9 · BÔNUS ============ -->
     <section>
       <div class="wrap">
         <div class="sec-head">
@@ -1791,46 +1126,18 @@
           <h2 class="sec-title">Além dos 60 Projetos, Leve <span class="amber">5 Bônus Completos</span></h2>
           <p class="sec-lead">Valor total dos bônus: <strong style="color:var(--amber)">R$ 129</strong>, inclusos sem custo adicional.</p>
         </div>
-        <div class="carousel carousel-sm" data-carousel>
-          <div class="car-viewport">
-            <div class="car-track">
-          <article class="bonus">
-            <div class="bonus-top"><span class="bnum">BÔNUS 01</span><span class="bprice">R$ 27</span><span class="bfree">GRÁTIS</span></div>
-            <img class="cover" src="assets/img-16.webp" alt="Livro do bônus Planilha de Orçamento da Obra, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" / decoding="async">
-            <h3>Planilha de Orçamento da Obra</h3>
-            <p>Feche o orçamento de cada obra antes de comprar e acompanhe o que o quintal gasta e o que ele rende, numa planilha imprimível.</p>
-          </article>
-          <article class="bonus">
-            <div class="bonus-top"><span class="bnum">BÔNUS 02</span><span class="bprice">R$ 19</span><span class="bfree">GRÁTIS</span></div>
-            <img class="cover" src="assets/img-17.webp" alt="Livro do bônus Guia do Material Reutilizado, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" / decoding="async">
-            <h3>Guia do Material Reutilizado</h3>
-            <p>Onde achar madeira boa de reaproveitamento, como conferir se ela presta e como adaptar o que você já tem ao projeto escolhido.</p>
-          </article>
-          <article class="bonus">
-            <div class="bonus-top"><span class="bnum">BÔNUS 03</span><span class="bprice">R$ 37</span><span class="bfree">GRÁTIS</span></div>
-            <img class="cover" src="assets/img-18.webp" alt="Livro do bônus 10 Projetos de Comedouro e Bebedouro, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" / decoding="async">
-            <h3>10 Projetos de Comedouro e Bebedouro</h3>
-            <p>Os acessórios que completam o galinheiro, também medidos e listados — comedouro e bebedouro no tamanho certo pro seu plantel.</p>
-          </article>
-          <article class="bonus">
-            <div class="bonus-top"><span class="bnum">BÔNUS 04</span><span class="bprice">R$ 29</span><span class="bfree">GRÁTIS</span></div>
-            <img class="cover" src="assets/img-19.webp" alt="Livro do bônus Guia de Ventilação, Sombra e Proteção, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" / decoding="async">
-            <h3>Guia de Ventilação, Sombra e Proteção</h3>
-            <p>Galinha com calor demais ou predador por perto não produz. Acerte o conforto e a segurança do galinheiro desde a construção.</p>
-          </article>
-          <article class="bonus">
-            <div class="bonus-top"><span class="bnum">BÔNUS 05</span><span class="bprice">R$ 17</span><span class="bfree">GRÁTIS</span></div>
-            <img class="cover" src="assets/img-20.webp" alt="Livro do bônus Planejador do Quintal, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" / decoding="async">
-            <h3>Planejador do Quintal</h3>
-            <p>Decida onde cada construção vai no seu terreno — sol, água, acesso e distância da casa — antes de cavar o primeiro buraco.</p>
-          </article>
-            </div>
-          </div>
-          <div class="car-ui">
-            <button class="car-arrow car-prev" type="button" aria-label="Bônus anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
-            <div class="car-dots"></div>
-            <button class="car-arrow car-next" type="button" aria-label="Próximo bônus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></button>
-          </div>
+        <div class="bonus-grid">
+          <article class="bonus"><div class="bonus-top"><span class="bnum">BÔNUS 01</span><span class="bprice">R$ 27</span><span class="bfree">GRÁTIS</span></div>
+            <img class="cover" src="assets/img-16.webp" alt="Livro do bônus Planilha de Orçamento da Obra, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" decoding="async">
+            <h3>Planilha de Orçamento da Obra</h3><p>Orce a obra em 20 minutos e não estoure o orçamento.</p></article><article class="bonus"><div class="bonus-top"><span class="bnum">BÔNUS 02</span><span class="bprice">R$ 19</span><span class="bfree">GRÁTIS</span></div>
+            <img class="cover" src="assets/img-17.webp" alt="Livro do bônus Guia do Material Reutilizado, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" decoding="async">
+            <h3>Guia do Material Reutilizado</h3><p>Aproveite palete e madeira de demolição sem erro.</p></article><article class="bonus"><div class="bonus-top"><span class="bnum">BÔNUS 03</span><span class="bprice">R$ 37</span><span class="bfree">GRÁTIS</span></div>
+            <img class="cover" src="assets/img-18.webp" alt="Livro do bônus 10 Projetos de Comedouro e Bebedouro, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" decoding="async">
+            <h3>10 Projetos de Comedouro e Bebedouro</h3><p>Comedouro e bebedouro no tamanho certo, sem desperdício de ração.</p></article><article class="bonus"><div class="bonus-top"><span class="bnum">BÔNUS 04</span><span class="bprice">R$ 29</span><span class="bfree">GRÁTIS</span></div>
+            <img class="cover" src="assets/img-19.webp" alt="Livro do bônus Guia de Ventilação, Sombra e Proteção, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" decoding="async">
+            <h3>Guia de Ventilação, Sombra e Proteção</h3><p>Feche as 5 brechas que deixam o predador entrar.</p></article><article class="bonus"><div class="bonus-top"><span class="bnum">BÔNUS 05</span><span class="bprice">R$ 17</span><span class="bfree">GRÁTIS</span></div>
+            <img class="cover" src="assets/img-20.webp" alt="Livro do bônus Planejador do Quintal, sozinho sobre fundo verde escuro" width="1600" height="1600" loading="lazy" decoding="async">
+            <h3>Planejador do Quintal</h3><p>Escolha o lugar certo do galinheiro antes de cavar.</p></article>
         </div>
         <div class="total-bar">
           <div><span class="tb-lbl">Valor total dos bônus</span><span class="tb-val"><s>R$ 129</s></span></div>
@@ -1843,77 +1150,88 @@
           <h3>Os 5 bônus já estão <span class="amber">dentro do pacote</span></h3>
           <p>Os 60 projetos completos + os 5 bônus, em PDF, com acesso imediato.</p>
           <p class="pb-price">De <s>R$ 97</s> por apenas <strong>R$ 27</strong></p>
-          <a class="btn" href="#oferta">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-            Quero acessar agora
-          </a>
+          <a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a>
           <p style="margin-top:0.85rem;font-size:0.9rem;">Pagamento único · Garantia de 7 dias</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6 · NO CELULAR OU IMPRESSO ============ -->
+    <!-- ============ 10 · PRA QUEM É E PRA QUEM NÃO É ============ -->
     <section class="light">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">No celular ou impresso</span>
-          <h2 class="sec-title">Leve a Planta <span class="amber">Direto para a Obra</span></h2>
-          <p class="sec-lead">Arquivos PDF para abrir no celular, no tablet ou no computador — ou imprimir e entregar para quem estiver te ajudando.</p>
+          <span class="kicker">Pra você?</span>
+          <h2 class="sec-title">Pra quem é — <span class="amber">e pra quem não é</span></h2>
         </div>
-        <div class="phone-row">
-          <div class="phone" aria-hidden="true">
-            <div class="screen">
-              <img src="assets/img-06.webp" alt="" width="762" height="762" loading="lazy" / decoding="async">
-              <p class="phone-title">Um projeto, uma folha</p>
-              <ul>
-                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Planta e medidas</li>
-                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lista de material</li>
-                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Erros a evitar</li>
-                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Passo a passo</li>
-              </ul>
-            </div>
+        <div class="who-grid">
+          <div class="who-card yes">
+            <h3>✓ É pra você se…</h3>
+            <ul>
+              <li><b>✓</b><span>Você tem quintal, chácara ou terreno e quer de 3 a 80 galinhas.</span></li>
+              <li><b>✓</b><span>Você quer construir com medida, lista e passo a passo — sem adivinhar nada.</span></li>
+              <li><b>✓</b><span>Você topa botar a mão na massa num fim de semana, ou entregar a folha pra quem vai construir.</span></li>
+            </ul>
           </div>
-          <div class="plain-list">
-            <div class="plain-item">
-              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>A biblioteca inteira num só lugar</h3>
-              <p>Os 4 volumes e os 5 bônus em arquivos PDF, organizados por tipo de projeto.</p>
-            </div>
-            <div class="plain-item">
-              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>Abra no meio da obra</h3>
-              <p>Salve o PDF no celular ou no tablet e confira qualquer medida sem sair do quintal.</p>
-            </div>
-            <div class="plain-item">
-              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprima a folha que você precisa</h3>
-              <p>Imprima qualquer projeto para uso próprio e leve para a loja ou para a obra.</p>
-            </div>
-            <div class="plain-item">
-              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.2 8.5a4 4 0 0 1 0 7c-2.5 2.5-6 2.5-8.5 0l-3-3a5.4 5.4 0 0 1 0-7.5c2.5-2.5 6-2.5 8.5 0"/><path d="M5.8 15.5a4 4 0 0 1 0-7c2.5-2.5 6-2.5 8.5 0l3 3a5.4 5.4 0 0 1 0 7.5c-2.5 2.5-6 2.5-8.5 0"/></svg>Acesso vitalício</h3>
-              <p>Um pagamento só. Os arquivos são seus para guardar em qualquer aparelho.</p>
-            </div>
+          <div class="who-card no">
+            <h3>✕ Não é pra você se…</h3>
+            <ul>
+              <li><b>✕</b><span>Você quer o galinheiro pronto entregue em casa.</span></li>
+              <li><b>✕</b><span>Você quer uma granja industrial com engenheiro.</span></li>
+              <li><b>✕</b><span>Você procura um curso de manejo.</span></li>
+            </ul>
           </div>
         </div>
+        <div style="text-align:center;margin-top:1.8rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
       </div>
     </section>
 
-    <!-- ============ 7 · OFERTA ============ -->
+    <!-- ============ 11 · QUEM FEZ OS PROJETOS ============ -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Quem fez os projetos</span>
+          <h2 class="sec-title">Marcio Fazendeiro</h2>
+        </div>
+        <div class="author-grid">
+          <figure class="author-photo">
+            <img src="assets/marcio-fazendeiro.webp" alt="Marcio Fazendeiro, de chapéu, debruçado na cerca de madeira do quintal" width="800" height="1200" loading="lazy" decoding="async">
+            <figcaption>Marcio Fazendeiro<span>criador dos 60 projetos</span></figcaption>
+          </figure>
+          <div class="author-text">
+            <h3>Começou sem saber nem pegar no serrote.</h3>
+            <p>Homem simples, o Marcio começou o galinheiro sem saber com o serrote: errou, desmanchou, refez — e aprendeu na prática o que nenhum vídeo ensina: <strong>a medida certa, a lista certa e o erro que não pode cometer.</strong></p>
+            <p>Hoje, já são <strong>mais de 155 galinheiros construídos</strong> — e cada projeto desta coleção carrega o que ele aprendeu em cada um deles: planta medida, lista de material com custo e passo a passo, folha por folha.</p>
+            <div class="author-stats">
+              <div class="author-stat"><b>155+</b><span>galinheiros construídos</span></div>
+              <div class="author-stat"><b>mais de 897</b><span>pessoas ensinadas</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:1.8rem"><a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a></div>
+      </div>
+    </section>
+
+    <!-- ============ 13 · OFERTA ============ -->
     <section id="oferta">
       <div class="wrap">
         <div class="sec-head" style="margin-bottom:0">
-          <span class="kicker">Preço de lançamento</span>
-          <h2 class="sec-title">Garanta Seu Acesso <span class="amber">Agora</span></h2>
-          <p class="sec-lead">Tudo num plano só: os 4 volumes, os 5 bônus e todos os 60 projetos.</p>
+          <span class="kicker">Oferta</span>
+          <h2 class="sec-title">Os 60 projetos + 5 bônus por <span class="amber">R$ 27, pagamento único.</span></h2>
+          <p class="sec-lead">Tudo num plano só: os 4 volumes em PDF, os 5 bônus e todos os 60 projetos.</p>
         </div>
         <div class="offer-card">
           <span class="offer-pill">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6z"/></svg>
             Biblioteca completa
           </span>
-          <div class="kit">
-            <img src="assets/img-00.webp" alt="Biblioteca completa: os 4 volumes dos 60 projetos, o tablet com o método um projeto, uma folha e os 5 bônus" width="1920" height="1280" loading="lazy" / decoding="async">
+          <div class="kit-strip">
+            <img src="assets/img-02.webp" alt="Galinheiro de paletes para 6 galinhas no quintal" width="1000" height="1000" loading="lazy" decoding="async">
+            <img src="assets/img-06.webp" alt="Galinheiro de madeira com viveiro de tela acoplado" width="762" height="762" loading="lazy" decoding="async">
+            <img src="assets/img-11.webp" alt="Viveiro alto de tela com poleiros" width="762" height="762" loading="lazy" decoding="async">
           </div>
           <div class="offer-name">
             <p class="n1">60 Projetos · Galinheiro e Viveiro</p>
-            <p class="n2">60 projetos · 4 volumes + 5 bônus</p>
+            <p class="n2">60 projetos · 4 volumes em PDF + 5 bônus</p>
           </div>
           <div class="price-block">
             <p class="regular">Preço normal: <s>R$ 97</s></p>
@@ -1921,13 +1239,17 @@
             <p class="once">pagamento único · acesso imediato</p>
             <span class="save-pill">Você economiza R$ 70 hoje</span>
           </div>
+          <div class="seal-row">
+            <span class="seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100% digital</span>
+            <span class="seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pela Wiapy</span>
+          </div>
           <div class="offer-group">
-            <h3>4 volumes · 60 projetos</h3>
+            <h3>4 volumes em PDF · 60 projetos</h3>
             <ul>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 1 · Galinheiros Pequenos — 18 projetos</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 2 · Galinheiros Médios — 16 projetos</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 3 · Galinheiros Grandes — 14 projetos</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 4 · Viveiros e Cercados — 12 projetos</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 1 · Galinheiros Pequenos — 29 projetos</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 2 · Galinheiros Médios — 28 projetos</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 3 · Galinheiros Grandes — 3 projetos</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vol. 4 · Viveiros e Cercados — 11 projetos</li>
             </ul>
           </div>
           <div class="offer-group">
@@ -1948,10 +1270,7 @@
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garantia de 7 dias</li>
             </ul>
           </div>
-          <a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-            Quero acesso imediato
-          </a>
+          <a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a>
           <p class="lock-line">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             Checkout seguro · Acesso digital imediato
@@ -1961,7 +1280,7 @@
       </div>
     </section>
 
-    <!-- ============ 8 · GARANTIA ============ -->
+    <!-- ============ 14 · GARANTIA ============ -->
     <section style="padding-top:0.5rem">
       <div class="wrap">
         <div class="guarantee-card">
@@ -1969,12 +1288,12 @@
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
           </span>
           <h2>Garantia de 7 dias</h2>
-          <p>Baixe os projetos e use no seu quintal. Se dentro de <strong>7 dias</strong> você sentir que não recebeu o valor esperado, peça o reembolso e devolvemos <strong>100% do valor pago</strong> — vale para quem baixou até 20% do conteúdo, para a garantia continuar justa para todo mundo. Sem perguntas e sem burocracia.</p>
+          <p>Baixe, abra, escolha seu projeto. Se não for pra você, peça o reembolso em até <strong>7 dias</strong> e devolvemos <strong>100%</strong>. Sem perguntas e sem burocracia.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ 9 · FAQ ============ -->
+    <!-- ============ 15 · FAQ ============ -->
     <section style="padding-top:0.5rem">
       <div class="wrap">
         <div class="sec-head">
@@ -1985,7 +1304,7 @@
         <div class="faq-list">
           <details>
             <summary>O que exatamente está incluído?</summary>
-            <p>Um PDF com 60 projetos de galinheiro e viveiro, cada um numa folha com vista realista, ficha completa (capacidade, medidas, altura, telhado, base, dificuldade e tempo de obra), lista de material, planta medida em metros, passo a passo e erros a evitar. Junto vão os 5 bônus: Planilha de Orçamento da Obra, Guia do Material Reutilizado, 10 Projetos de Comedouro e Bebedouro, Guia de Ventilação, Sombra e Proteção e Planejador do Quintal.</p>
+            <p>4 volumes em PDF com 60 projetos de galinheiro e viveiro, cada um numa folha com vista realista, ficha completa (capacidade, medidas, altura, telhado, base, dificuldade e tempo de obra), lista de material, planta medida em metros, passo a passo e erros a evitar. Junto vão os 5 bônus: Planilha de Orçamento da Obra, Guia do Material Reutilizado, 10 Projetos de Comedouro e Bebedouro, Guia de Ventilação, Sombra e Proteção e Planejador do Quintal.</p>
           </details>
           <details>
             <summary>É assinatura? Vou pagar todo mês?</summary>
@@ -2013,18 +1332,38 @@
           </details>
           <details>
             <summary>E se eu não gostar? Tem garantia?</summary>
-            <p>Tem. Você tem 7 dias de garantia: se não for pra você, peça o reembolso dentro do prazo e devolvemos 100% do valor pago, sem perguntas — a garantia vale para quem baixou até 20% do conteúdo.</p>
+            <p>Tem. Você tem 7 dias de garantia: se não for pra você, peça o reembolso dentro do prazo e devolvemos 100% do valor pago, sem perguntas.</p>
+          </details>
+          <details>
+            <summary>Tem de graça no YouTube?</summary>
+            <p>Tem vídeo de graça, sim — e é justamente o problema: o vídeo mostra o galinheiro pronto, mas não dá a medida, a lista e o passo a passo. Aqui cada projeto é uma folha com planta medida, lista de material com custo e o erro a evitar.</p>
+          </details>
+          <details>
+            <summary>É produto físico?</summary>
+            <p>Não. É 100% digital: 4 volumes em PDF + os 5 bônus em PDF, enviados para o seu e-mail logo após o pagamento. Você imprime a folha que quiser.</p>
+          </details>
+          <details>
+            <summary>Serve pra quintal pequeno?</summary>
+            <p>Serve: o menor projeto é para 3 galinhas, com abrigo de 1,50 × 1,20 m e piquete de 3,00 × 3,00 m. E tem projeto para todo tamanho de quintal, até 50 galinhas.</p>
+          </details>
+          <details>
+            <summary>Tem projeto contra gambá?</summary>
+            <p>Tem: a tela enterrada de 30 cm, o viveiro com teto telado e o trinco de 2 movimentos fazem parte dos projetos — e o Bônus 4, Guia de Ventilação, Sombra e Proteção, traz o checklist das 5 brechas para conferir antes de soltar as aves.</p>
+          </details>
+          <details>
+            <summary>Quanto vou gastar?</summary>
+            <p>Depende do projeto: o mais barato sai por R$ 445 (Projeto 08, de paletes reaproveitados) e o maior por R$ 4.059 (Projeto 31, para 50 galinhas) — valores de referência 2026, sem mão de obra, com 10% de reserva. Cada projeto traz a lista de material com o seu custo, e o Bônus 1 é a planilha para orçar a sua obra.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ============ 10 · CTA FINAL ============ -->
+    <!-- ============ 16 · CTA FINAL ============ -->
     <section class="final">
       <div class="wrap">
-        <h2>Pare de adiar o galinheiro por falta de planta e de orçamento.</h2>
-        <p class="keys">PLANTA · MATERIAL · PASSO A PASSO · OBRA</p>
-        <a class="btn" href="#oferta">Sim, Quero o Projeto</a>
+        <h2>Seu galinheiro pode sair do papel <span class="amber">neste fim de semana.</span></h2>
+        <p style="color:var(--muted);font-size:1.08rem;max-width:36rem;margin:0 auto 1.7rem">Escolha o tamanho, imprima a folha, compre só o que está na lista.</p>
+        <a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a>
         <p class="mini">Checkout seguro · Acesso imediato · Garantia de 7 dias</p>
       </div>
     </section>
@@ -2039,7 +1378,7 @@
         <span class="pb-name">60 Projetos Galinheiro e Viveiro</span>
         <span class="pb-val"><s>R$ 97</s> por <b>R$ 27</b></span>
       </div>
-      <a class="btn" href="#oferta">Quero acessar agora</a>
+      <a class="btn" href="https://pay.wiapy.com/myi965Q-LJP" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Quero meus 60 projetos – R$ 27</a>
     </div>
 
     <script>
@@ -2175,6 +1514,31 @@
             if (typeof fbq === "function") fbq("track", "InitiateCheckout");
           });
         }
+      })();
+    </script>
+
+      <script>
+      (function () {
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        var panels = document.querySelectorAll('.tab-panel');
+        tabBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            tabBtns.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+            panels.forEach(function (p) { p.classList.remove('on'); });
+            b.classList.add('on'); b.setAttribute('aria-selected', 'true');
+            var panel = document.getElementById(b.getAttribute('data-tab'));
+            if (panel) panel.classList.add('on');
+          });
+        });
+        var frame = document.getElementById('sampleFrame');
+        var lb = document.getElementById('lightbox');
+        var closeBtn = document.getElementById('lbClose');
+        function openLb() { if (lb) { lb.classList.add('on'); document.body.style.overflow = 'hidden'; } }
+        function closeLb() { if (lb) { lb.classList.remove('on'); document.body.style.overflow = ''; } }
+        if (frame) { frame.addEventListener('click', openLb); frame.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(); } }); }
+        if (closeBtn) closeBtn.addEventListener('click', closeLb);
+        if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
       })();
     </script>
 
